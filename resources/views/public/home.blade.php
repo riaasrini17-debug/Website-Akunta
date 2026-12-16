@@ -205,48 +205,44 @@
             </p>
         </div>
 
-        @php
-            $trustedLogos = [
-                ['logo' => 'kopi-senja.webp', 'name' => 'Kopi Senja'],
-                ['logo' => 'luxe (1).webp', 'name' => 'Luxe Fashion'],
-                ['logo' => 'karya-indah.png', 'name' => 'Karya Indah'],
-                ['logo' => 'solusi-kreatif.png', 'name' => 'Solusi Kreatif'],
-                ['logo' => 'maju-bersama.png', 'name' => 'Maju Bersama'],
-                ['logo' => 'chuyu.webp', 'name' => 'Chuyu'],
-                ['logo' => 'bali.webp', 'name' => 'Bali District'],
-                ['logo' => 'oris.png', 'name' => 'Oris Cake'],
-                ['logo' => 'getup.jpg', 'name' => 'Get Up'],
-                ['logo' => 'roti.png', 'name' => 'Roti Manis'],
-            ];
-        @endphp
 
-        <div class="trusted-slider" aria-label="Logo perusahaan yang menggunakan Akunta">
-            <div class="trusted-track">
-                <div class="trusted-group">
-                    @foreach($trustedLogos as $logo)
-                        <div class="trusted-logo-card">
-                            <img
-                                src="{{ asset('assets/logo/' . $logo['logo']) }}"
-                                alt="{{ $logo['name'] }}"
-                                loading="lazy"
-                                decoding="async">
+        @if ($homeClients->isNotEmpty())
+
+            <div class="trusted-slider"
+                aria-label="Logo perusahaan yang menggunakan Akunta">
+
+                <div class="trusted-track">
+
+                    @for ($copy = 0; $copy < 2; $copy++)
+
+                        <div class="trusted-group"
+                            @if ($copy === 1) aria-hidden="true" @endif>
+
+                            @foreach ($homeClients as $client)
+
+                                <div class="trusted-logo-card">
+
+                                    <img
+                                        src="{{ str_starts_with($client->logo, 'assets/')
+                                            ? asset($client->logo)
+                                            : asset('storage/' . $client->logo) }}"
+                                        alt="{{ $copy === 0 ? $client->name : '' }}"
+                                        loading="lazy"
+                                        decoding="async">
+
+                                </div>
+
+                            @endforeach
+
                         </div>
-                    @endforeach
+
+                    @endfor
+
                 </div>
 
-                <div class="trusted-group" aria-hidden="true">
-                    @foreach($trustedLogos as $logo)
-                        <div class="trusted-logo-card">
-                            <img
-                                src="{{ asset('assets/logo/' . $logo['logo']) }}"
-                                alt=""
-                                loading="lazy"
-                                decoding="async">
-                        </div>
-                    @endforeach
-                </div>
             </div>
-        </div>
+
+        @endif
     </div>
 </section>
 

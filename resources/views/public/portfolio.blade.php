@@ -11,49 +11,6 @@
 
     @php
 
-        $clients = [
-            [
-                'logo' => 'luxe (1).webp',
-                'name' => 'Luxe Fashion',
-            ],
-            [
-                'logo' => 'karya-indah.png',
-                'name' => 'Karya Indah',
-            ],
-            [
-                'logo' => 'solusi-kreatif.png',
-                'name' => 'Solusi Kreatif',
-            ],
-            [
-                'logo' => 'maju-bersama.png',
-                'name' => 'Maju Bersama',
-            ],
-            [
-                'logo' => 'kopi-senja.webp',
-                'name' => 'Kopi Senja',
-            ],
-            [
-                'logo' => 'chuyu.webp',
-                'name' => 'Chuyu',
-            ],
-            [
-                'logo' => 'bali.webp',
-                'name' => 'Bali District',
-            ],
-            [
-                'logo' => 'oris.png',
-                'name' => 'Oris Cake',
-            ],
-            [
-                'logo' => 'getup.jpg',
-                'name' => 'Get Up',
-            ],
-            [
-                'logo' => 'roti.png',
-                'name' => 'Roti Manis',
-            ],
-        ];
-
 
         $industries = [
 
@@ -332,13 +289,15 @@
                 <article class="ak-client-card">
 
                     <img
-                        src="{{ asset('assets/logo/' . $client['logo']) }}"
-                        alt="{{ $client['name'] }}"
+                        src="{{ str_starts_with($client->logo, 'assets/')
+                            ? asset($client->logo)
+                            : asset('storage/' . $client->logo) }}"
+                        alt="{{ $client->name }}"
                         loading="lazy"
                         decoding="async">
 
                     <h3>
-                        {{ $client['name'] }}
+                        {{ $client->name }}
                     </h3>
 
                 </article>

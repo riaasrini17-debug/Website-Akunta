@@ -7,6 +7,7 @@ use App\Models\Feature;
 use App\Models\CompanyValue;
 use App\Models\HomeHero;
 use App\Models\CompanyTimeline;
+use App\Models\Client;
 
 class SiteController extends Controller
 {
@@ -20,9 +21,17 @@ class SiteController extends Controller
 
         $homeHero = HomeHero::query()->first();
 
+        $homeClients = Client::query()
+            ->where('is_active', true)
+            ->where('show_on_home', true)
+            ->orderBy('sort_order', 'asc')
+            ->orderBy('id', 'asc')
+            ->get();
+
         return view('public.home', compact(
             'homeFeatures',
-            'homeHero'
+            'homeHero',
+            'homeClients'
         ));
     }
 
@@ -483,7 +492,14 @@ class SiteController extends Controller
 
     public function portfolio()
     {
-        return view('public.portfolio');
+        $clients = Client::query()
+            ->where('is_active', true)
+            ->where('show_on_portfolio', true)
+            ->orderBy('sort_order', 'asc')
+            ->orderBy('id', 'asc')
+            ->get();
+
+        return view('public.portfolio', compact('clients'));
     }
 
     public function blog()
