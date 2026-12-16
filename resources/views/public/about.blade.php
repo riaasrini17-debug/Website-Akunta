@@ -418,11 +418,18 @@
 {{-- =====================================================
     NILAI KAMI
 ===================================================== --}}
+{{-- =====================================================
+    NILAI KAMI
+===================================================== --}}
+
 <section class="ak-about-values">
     <div class="container">
+
         <div class="ak-about-section-head text-center">
             <span class="ak-about-eyebrow">Nilai-Nilai Kami</span>
+
             <h2>Prinsip yang Membimbing Setiap Langkah Kami</h2>
+
             <p>
                 Nilai-nilai ini menjadi fondasi dalam setiap keputusan, inovasi,
                 dan layanan yang kami berikan untuk pelanggan, tim, dan masyarakat.
@@ -431,70 +438,34 @@
 
         <div class="row g-2 ak-about-values-row">
 
-            {{-- Card 1 --}}
-            <div class="col-lg-6">
-                <div class="ak-about-value-card ak-about-value-card-wide">
-                    <div class="ak-about-value-icon">
-                        <i class="bi bi-people"></i>
-                    </div>
-                    <div class="ak-about-value-content">
-                        <h3>Customer First</h3>
-                        <p>
-                            Kami selalu menempatkan kebutuhan pelanggan sebagai
-                            prioritas utama.
-                        </p>
-                    </div>
-                </div>
-            </div>
+            @foreach ($companyValues as $value)
 
-            {{-- Card 2 --}}
-            <div class="col-lg-6">
-                <div class="ak-about-value-card ak-about-value-card-wide">
-                    <div class="ak-about-value-icon">
-                        <i class="bi bi-lightbulb"></i>
-                    </div>
-                    <div class="ak-about-value-content">
-                        <h3>Innovation</h3>
-                        <p>
-                            Kami terus berinovasi menghadirkan solusi yang lebih baik.
-                        </p>
-                    </div>
-                </div>
-            </div>
+                <div class="col-lg-6">
 
-            {{-- Card 3 --}}
-            <div class="col-lg-6">
-                <div class="ak-about-value-card ak-about-value-card-wide">
-                    <div class="ak-about-value-icon">
-                        <i class="bi bi-shield-check"></i>
-                    </div>
-                    <div class="ak-about-value-content">
-                        <h3>Integrity</h3>
-                        <p>
-                            Kami menjunjung tinggi kejujuran dan tanggung jawab
-                            dalam setiap tindakan.
-                        </p>
-                    </div>
-                </div>
-            </div>
+                    <div class="ak-about-value-card ak-about-value-card-wide">
 
-            {{-- Card 4 --}}
-            <div class="col-lg-6">
-                <div class="ak-about-value-card ak-about-value-card-wide">
-                    <div class="ak-about-value-icon">
-                        <i class="bi bi-bar-chart"></i>
+                        <div class="ak-about-value-icon">
+                            <i class="bi {{ $value->icon }}"
+                               style="color: {{ $value->icon_color }};">
+                            </i>
+                        </div>
+
+                        <div class="ak-about-value-content">
+
+                            <h3>{{ $value->name }}</h3>
+
+                            <p>{{ $value->description }}</p>
+
+                        </div>
+
                     </div>
-                    <div class="ak-about-value-content">
-                        <h3>Impact</h3>
-                        <p>
-                            Kami berkomitmen memberikan dampak positif bagi bisnis,
-                            masyarakat, dan ekosistem di Indonesia.
-                        </p>
-                    </div>
+
                 </div>
-            </div>
+
+            @endforeach
 
         </div>
+
     </div>
 </section>
 

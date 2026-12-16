@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Feature;
+use App\Models\CompanyValue;
 
 class SiteController extends Controller
 {
@@ -20,7 +21,11 @@ class SiteController extends Controller
 
     public function about()
     {
-        return view('public.about');
+        $companyValues = CompanyValue::where('is_active', true)
+            ->orderBy('sort_order', 'asc')
+            ->get();
+
+        return view('public.about', compact('companyValues'));
     }
 
     public function features()

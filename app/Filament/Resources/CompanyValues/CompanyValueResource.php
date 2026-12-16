@@ -1,0 +1,69 @@
+<?php
+
+namespace App\Filament\Resources\CompanyValues;
+
+use App\Filament\Resources\CompanyValues\Pages\CreateCompanyValue;
+use App\Filament\Resources\CompanyValues\Pages\EditCompanyValue;
+use App\Filament\Resources\CompanyValues\Pages\ListCompanyValues;
+use App\Filament\Resources\CompanyValues\Pages\ViewCompanyValue;
+use App\Filament\Resources\CompanyValues\Schemas\CompanyValueForm;
+use App\Filament\Resources\CompanyValues\Schemas\CompanyValueInfolist;
+use App\Filament\Resources\CompanyValues\Tables\CompanyValuesTable;
+use App\Models\CompanyValue;
+use BackedEnum;
+use Filament\Resources\Resource;
+use Filament\Schemas\Schema;
+use Filament\Support\Icons\Heroicon;
+use Filament\Tables\Table;
+use UnitEnum;
+
+class CompanyValueResource extends Resource
+{
+    protected static ?string $model = CompanyValue::class;
+
+    protected static string|BackedEnum|null $navigationIcon =
+        Heroicon::OutlinedHeart;
+
+    protected static ?string $navigationLabel = 'Nilai-Nilai Kami';
+
+    protected static string|UnitEnum|null $navigationGroup =
+        'Content Management';
+
+    protected static ?int $navigationSort = 2;
+
+    protected static ?string $modelLabel = 'Nilai Perusahaan';
+
+    protected static ?string $pluralModelLabel = 'Nilai-Nilai Kami';
+
+    protected static ?string $recordTitleAttribute = 'name';
+
+    public static function form(Schema $schema): Schema
+    {
+        return CompanyValueForm::configure($schema);
+    }
+
+    public static function infolist(Schema $schema): Schema
+    {
+        return CompanyValueInfolist::configure($schema);
+    }
+
+    public static function table(Table $table): Table
+    {
+        return CompanyValuesTable::configure($table);
+    }
+
+    public static function getRelations(): array
+    {
+        return [];
+    }
+
+    public static function getPages(): array
+    {
+        return [
+            'index' => ListCompanyValues::route('/'),
+            'create' => CreateCompanyValue::route('/create'),
+            'view' => ViewCompanyValue::route('/{record}'),
+            'edit' => EditCompanyValue::route('/{record}/edit'),
+        ];
+    }
+}
