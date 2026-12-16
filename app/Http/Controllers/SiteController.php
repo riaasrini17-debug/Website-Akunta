@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use App\Models\Feature;
 use App\Models\CompanyValue;
 use App\Models\HomeHero;
+use App\Models\CompanyTimeline;
 
 class SiteController extends Controller
 {
@@ -31,7 +32,15 @@ class SiteController extends Controller
             ->orderBy('sort_order', 'asc')
             ->get();
 
-        return view('public.about', compact('companyValues'));
+        $companyTimelines = CompanyTimeline::where('is_active', true)
+            ->orderBy('sort_order', 'asc')
+            ->orderBy('id', 'asc')
+            ->get();
+
+        return view('public.about', compact(
+            'companyValues',
+            'companyTimelines'
+        ));
     }
 
     public function features()

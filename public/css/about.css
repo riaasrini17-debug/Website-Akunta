@@ -2082,3 +2082,269 @@ and
     
 
 }
+
+/* =====================================================
+   DYNAMIC TIMELINE SLIDER
+===================================================== */
+
+.ak-timeline-slider {
+    --timeline-visible: 4;
+    --timeline-gap: 38px;
+
+    position: relative;
+    width: 100%;
+}
+
+/* AREA SLIDER */
+
+.ak-timeline-slider .ak-timeline-viewport {
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    padding: 4px 0 12px;
+
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.ak-timeline-slider .ak-timeline-viewport::-webkit-scrollbar {
+    display: none;
+}
+
+/* TRACK */
+
+.ak-timeline-slider .ak-timeline-grid {
+    display: flex;
+    position: relative;
+
+    width: 100%;
+    gap: var(--timeline-gap);
+
+    align-items: flex-start;
+    justify-content: flex-start;
+}
+
+/* Jika semua data muat, posisikan di tengah */
+
+.ak-timeline-slider:not(.is-scrollable) .ak-timeline-grid {
+    justify-content: center;
+}
+
+/* Matikan garis vertikal lama */
+
+.ak-timeline-slider .ak-timeline-grid::before {
+    display: none !important;
+    content: none !important;
+}
+
+/* ITEM TIMELINE */
+
+.ak-timeline-slider .ak-timeline-item {
+    flex: 0 0 calc(
+        (100% - (var(--timeline-visible) - 1) * var(--timeline-gap))
+        / var(--timeline-visible)
+    );
+
+    position: relative;
+
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+
+    text-align: center;
+    scroll-snap-align: start;
+}
+
+/* GARIS PENGHUBUNG */
+
+.ak-timeline-slider .ak-timeline-item:not(:last-child)::after {
+    content: "" !important;
+    display: block !important;
+
+    position: absolute;
+    z-index: 1;
+
+    top: 8px;
+    left: 50%;
+
+    width: calc(100% + var(--timeline-gap));
+    height: 2px;
+
+    background: #ff9f73;
+
+    transform: translateY(-50%);
+}
+
+.ak-timeline-slider .ak-timeline-item:last-child::after {
+    display: none !important;
+}
+
+/* DOT */
+
+.ak-timeline-slider .ak-timeline-dot {
+    position: relative;
+
+    top: auto;
+    left: auto;
+
+    width: 17px;
+    height: 17px;
+
+    margin: 0 auto 16px;
+
+    border: 3px solid #fff;
+    border-radius: 50%;
+
+    background: var(--about-orange);
+
+    box-shadow: 0 0 0 2px var(--about-orange);
+}
+
+/* TEKS */
+
+.ak-timeline-slider .ak-timeline-item h3 {
+    margin: 0 0 5px;
+
+    font-size: 18px;
+    line-height: 1.2;
+
+    text-align: center;
+}
+
+.ak-timeline-slider .ak-timeline-item h4 {
+    margin: 0 0 6px;
+
+    font-size: 14.5px;
+    line-height: 1.35;
+
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.ak-timeline-slider .ak-timeline-item p {
+    width: 100%;
+    max-width: 230px;
+
+    margin: 0 auto;
+
+    font-size: 12.2px;
+    line-height: 1.55;
+
+    text-align: center;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+/* NAVIGASI */
+
+.ak-timeline-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 16px;
+    margin-top: 20px;
+}
+
+.ak-timeline-controls[hidden] {
+    display: none !important;
+}
+
+.ak-timeline-btn {
+    display: grid;
+    place-items: center;
+
+    width: 36px;
+    height: 36px;
+
+    border: 1px solid #ffdac7;
+    border-radius: 50%;
+
+    background: #fff4ed;
+    color: #ff4b12;
+
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.ak-timeline-btn:hover:not(:disabled) {
+    background: #ff4b12;
+    border-color: #ff4b12;
+    color: #fff;
+}
+
+.ak-timeline-btn:disabled {
+    opacity: .35;
+    cursor: default;
+}
+
+.ak-timeline-counter {
+    color: #607494;
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* LAPTOP */
+
+@media (min-width: 992px) and (max-width: 1199.98px) {
+
+    .ak-timeline-slider {
+        --timeline-gap: 28px;
+    }
+}
+
+/* TABLET */
+
+@media (max-width: 991.98px) {
+
+    .ak-timeline-slider {
+        --timeline-visible: 2;
+        --timeline-gap: 24px;
+    }
+
+    .ak-timeline-slider .ak-timeline-item p {
+        max-width: 260px;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 575.98px) {
+
+    .ak-timeline-slider {
+        --timeline-visible: 1;
+        --timeline-gap: 20px;
+    }
+
+    .ak-timeline-slider .ak-timeline-item::after {
+        display: none !important;
+    }
+
+    .ak-timeline-slider .ak-timeline-item h3 {
+        font-size: 19px;
+    }
+
+    .ak-timeline-slider .ak-timeline-item h4 {
+        font-size: 14px;
+    }
+
+    .ak-timeline-slider .ak-timeline-item p {
+        max-width: 290px;
+        font-size: 12px;
+    }
+
+    .ak-timeline-controls {
+        margin-top: 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ak-timeline-slider .ak-timeline-viewport {
+        scroll-behavior: auto;
+    }
+}
