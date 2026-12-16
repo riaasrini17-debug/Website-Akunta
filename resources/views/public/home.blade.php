@@ -15,28 +15,39 @@
 <section class="ak-home-hero">
     <div class="container">
         <div class="row align-items-center g-4 g-lg-5">
+
             <div class="col-lg-5">
                 <div class="hero-copy">
-                    <span class="ak-eyebrow">SOLUSI PEMBUKUAN UNTUK BISNIS ANDA</span>
+
+                    <span class="ak-eyebrow">
+                        {{ $homeHero?->eyebrow ?? 'SOLUSI PEMBUKUAN UNTUK BISNIS ANDA' }}
+                    </span>
 
                     <h1>
-                        Kelola Keuangan<br>
-                        Bisnis dengan<br>
-                        <span>Lebih Mudah</span>
+                        {{ $homeHero?->title_line_one ?? 'Kelola Keuangan' }}<br>
+
+                        {{ $homeHero?->title_line_two ?? 'Bisnis dengan' }}<br>
+
+                        <span>
+                            {{ $homeHero?->title_highlight ?? 'Lebih Mudah' }}
+                        </span>
                     </h1>
 
                     <p>
-                        Akunta membantu Anda mengatur pembukuan bisnis secara praktis,
-                        cepat, dan akurat dalam satu platform.
+                        {{ $homeHero?->description ?? 'Akunta membantu Anda mengatur pembukuan bisnis secara praktis, cepat, dan akurat dalam satu platform.' }}
                     </p>
 
                     <div class="hero-actions">
+
                         <button
                             type="button"
                             class="btn btn-akunta"
                             data-bs-toggle="modal"
                             data-bs-target="#demoModal">
-                            Coba Gratis <span>→</span>
+
+                            {{ $homeHero?->primary_button_text ?? 'Coba Gratis' }}
+                            <span>→</span>
+
                         </button>
 
                         <a
@@ -46,9 +57,11 @@
                             class="btn btn-outline-akunta">
 
                             <i class="bi bi-whatsapp me-1"></i>
-                            Hubungi Kami
+
+                            {{ $homeHero?->secondary_button_text ?? 'Hubungi Kami' }}
 
                         </a>
+
                     </div>
 
                 </div>
@@ -56,19 +69,33 @@
 
             <div class="col-lg-7">
                 <div class="hero-visual">
+
                     <span class="hero-shape hero-shape-one"></span>
                     <span class="hero-shape hero-shape-two"></span>
 
+                    @php
+                        $heroImage = $homeHero?->image ?: 'assets/home-dasboard.webp';
+
+                        $heroImageUrl = \Illuminate\Support\Str::startsWith($heroImage, ['https://', 'http://'])
+                            ? $heroImage
+                            : asset(
+                                \Illuminate\Support\Str::startsWith($heroImage, ['assets/', 'storage/'])
+                                    ? $heroImage
+                                    : 'assets/' . $heroImage
+                            );
+                    @endphp
+
                     <img
-                        src="{{ asset('assets/home-dasboard.webp') }}"
+                        src="{{ $heroImageUrl }}"
                         alt="Dashboard Akunta pada laptop dan mobile"
                         class="hero-dashboard-img"
                         loading="eager"
                         fetchpriority="high"
                         decoding="async">
+
                 </div>
             </div>
-            
+
         </div>
     </div>
 </section>

@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Feature;
 use App\Models\CompanyValue;
+use App\Models\HomeHero;
 
 class SiteController extends Controller
 {
@@ -16,7 +17,12 @@ class SiteController extends Controller
             ->orderBy('id', 'asc')
             ->get();
 
-        return view('public.home', compact('homeFeatures'));
+        $homeHero = HomeHero::query()->first();
+
+        return view('public.home', compact(
+            'homeFeatures',
+            'homeHero'
+        ));
     }
 
     public function about()
