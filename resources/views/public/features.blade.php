@@ -16,247 +16,81 @@
 
 @php
 
-    $categories = [
+        $imageUrl = static function ($path) {
+        if (blank($path)) {
+            return asset('assets/fitur-baru/ft-1.webp');
+        }
+
+        if (
+            str_starts_with($path, 'assets/') ||
+            str_starts_with($path, 'storage/')
+        ) {
+            return asset($path);
+        }
+
+        return asset('storage/' . $path);
+    };
+
+    $categories = collect([
         [
             'title' => 'Semua Fitur',
             'icon' => 'bi-grid-fill',
             'category' => 'semua',
         ],
-        [
-            'title' => 'Keuangan',
-            'icon' => 'bi-wallet2',
-            'category' => 'keuangan',
-        ],
-        [
-            'title' => 'Kas & Bank',
-            'icon' => 'bi-bank',
-            'category' => 'kas-bank',
-        ],
-        [
-            'title' => 'Persediaan',
-            'icon' => 'bi-box-seam',
-            'category' => 'persediaan',
-        ],
-        [
-            'title' => 'Pembelian',
-            'icon' => 'bi-cart3',
-            'category' => 'pembelian',
-        ],
-        [
-            'title' => 'Penjualan',
-            'icon' => 'bi-tag',
-            'category' => 'penjualan',
-        ],
-        [
-            'title' => 'Aset Tetap',
-            'icon' => 'bi-building',
-            'category' => 'aset-tetap',
-        ],
-        [
-            'title' => 'Laporan',
-            'icon' => 'bi-bar-chart-fill',
-            'category' => 'laporan',
-        ],
-    ];
+    ])->concat(
+        $categories->map(function ($category) {
+            return [
+                'title' => $category->name,
+                'icon' => $category->icon,
+                'category' => $category->slug,
+            ];
+        })
+    )->values()->all();
+
+    $features = $features->map(function ($feature) use ($imageUrl) {
+
+        $sections = $feature->detail_sections ?? [];
+
+        return [
+            'id' => $sections['catalog_id'] ?? $feature->slug,
+            'slug' => $feature->slug,
+            'title' => $feature->name,
+            'icon' => $feature->icon,
+            'class' => $sections['catalog_class'] ?? 'orange',
+            'category' => $feature->category?->slug ?? 'lainnya',
+            'image' => $imageUrl($feature->image),
+            'description' => $feature->description,
+            'icon_color' => $feature->icon_color,
+            'icon_background' => $feature->icon_background,
+        ];
+
+    })->values()->all();
 
 
-    $features = [
+    $settings = $settings->map(function ($setting) {
 
-        [
-            'id' => 'dashboard',
-            'slug' => 'dashboard',
-            'title' => 'Dashboard',
-            'icon' => 'bi-house-door-fill',
-            'class' => 'orange',
-            'category' => 'keuangan',
-            'image' => 'ft-1.webp',
-            'description' =>
-                'Pantau ringkasan informasi penting bisnis dalam satu tampilan yang mudah dipahami.',
-        ],
+        return [
+            'icon' => $setting->icon,
+            'title' => $setting->name,
+            'text' => $setting->description,
+            'slug' => $setting->slug,
+            'icon_color' => $setting->icon_color,
+            'icon_background' => $setting->icon_background,
+        ];
 
-        [
-            'id' => 'buku-besar',
-            'slug' => 'buku-besar',
-            'title' => 'Buku Besar',
-            'icon' => 'bi-journal-bookmark-fill',
-            'class' => 'blue',
-            'category' => 'keuangan',
-            'image' => 'ft-2.webp',
-            'description' =>
-                'Kelola akun perkiraan, jurnal umum, saldo akun, dan histori transaksi secara lebih lengkap.',
-        ],
+    })->values()->all();
 
-        [
-            'id' => 'kas-bank',
-            'slug' => 'kas-bank',
-            'title' => 'Kas & Bank',
-            'icon' => 'bi-wallet-fill',
-            'class' => 'green',
-            'category' => 'kas-bank',
-            'image' => 'ft-3.webp',
-            'description' =>
-                'Kelola kas, rekening bank, penerimaan, pembayaran, transfer, dan rekonsiliasi bank.',
-        ],
+    $advantages = $advantages->map(function ($advantage) {
 
-        [
-            'id' => 'persediaan',
-            'slug' => 'persediaan',
-            'title' => 'Persediaan',
-            'icon' => 'bi-box-seam-fill',
-            'class' => 'yellow',
-            'category' => 'persediaan',
-            'image' => 'ft-4.webp',
-            'description' =>
-                'Pantau barang, gudang, mutasi stok, stok minimum, dan penyesuaian persediaan secara real-time.',
-        ],
+        return [
+            'icon' => $advantage->icon,
+            'title' => $advantage->name,
+            'text' => $advantage->description,
+            'icon_color' => $advantage->icon_color,
+            'icon_background' => $advantage->icon_background,
+        ];
 
-        [
-            'id' => 'pembelian',
-            'slug' => 'pembelian',
-            'title' => 'Pembelian',
-            'icon' => 'bi-cart-fill',
-            'class' => 'purple',
-            'category' => 'pembelian',
-            'image' => 'ft-5.webp',
-            'description' =>
-                'Kelola pemasok, pesanan pembelian, penerimaan barang, faktur, pembayaran, dan retur.',
-        ],
-
-        [
-            'id' => 'penjualan',
-            'slug' => 'penjualan',
-            'title' => 'Penjualan',
-            'icon' => 'bi-tag-fill',
-            'class' => 'red',
-            'category' => 'penjualan',
-            'image' => 'ft-6.webp',
-            'description' =>
-                'Kelola pelanggan, pesanan, pengiriman, faktur penjualan, penerimaan, dan retur penjualan.',
-        ],
-
-        [
-            'id' => 'aset-tetap',
-            'slug' => 'aset-tetap',
-            'title' => 'Aset Tetap',
-            'icon' => 'bi-building-fill',
-            'class' => 'cyan',
-            'category' => 'aset-tetap',
-            'image' => 'ft-7.webp',
-            'description' =>
-                'Kelola data aset, kategori aset, nilai perolehan, penyusutan, dan perubahan aset.',
-        ],
-
-        [
-            'id' => 'manajemen',
-            'slug' => 'manajemen-perusahaan',
-            'title' => 'Manajemen Perusahaan',
-            'icon' => 'bi-people-fill',
-            'class' => 'violet',
-            'category' => 'lainnya',
-            'image' => 'ft-8.webp',
-            'description' =>
-                'Kelola profil perusahaan, cabang, pengguna, tim, hak akses, dan pengaturan perusahaan.',
-        ],
-
-        [
-            'id' => 'laporan',
-            'slug' => 'laporan',
-            'title' => 'Laporan',
-            'icon' => 'bi-bar-chart-fill',
-            'class' => 'green',
-            'category' => 'laporan',
-            'image' => 'ft-9.webp',
-            'description' =>
-                'Akses laporan keuangan, persediaan, utang, piutang, penjualan, aset, dan buku besar.',
-        ],
-
-    ];
-
-
-    $settings = [
-
-        [
-            'icon' => 'bi-building',
-            'class' => 'blue',
-            'title' => 'Profil Perusahaan',
-            'text' => 'Kelola informasi dan identitas perusahaan Anda.',
-            'slug' => 'profil-perusahaan',
-        ],
-
-        [
-            'icon' => 'bi-gear-fill',
-            'class' => 'blue',
-            'title' => 'Preferensi',
-            'text' => 'Atur preferensi sistem sesuai kebutuhan bisnis.',
-            'slug' => 'preferensi',
-        ],
-
-        [
-            'icon' => 'bi-file-earmark-text-fill',
-            'class' => 'blue',
-            'title' => 'Penomoran',
-            'text' => 'Atur format penomoran dokumen secara otomatis.',
-            'slug' => 'penomoran',
-        ],
-
-        [
-            'icon' => 'bi-shield-check',
-            'class' => 'green',
-            'title' => 'Role & Permission',
-            'text' => 'Kelola peran dan hak akses pengguna.',
-            'slug' => 'role-permission',
-        ],
-
-        [
-            'icon' => 'bi-file-bar-graph-fill',
-            'class' => 'blue',
-            'title' => 'Format Laporan',
-            'text' => 'Sesuaikan format laporan dengan kebutuhan.',
-            'slug' => 'format-laporan',
-        ],
-
-        [
-            'icon' => 'bi-people-fill',
-            'class' => 'blue',
-            'title' => 'Pengguna',
-            'text' => 'Kelola data pengguna dan akses sistem.',
-            'slug' => 'pengguna',
-        ],
-
-    ];
-
-
-    $advantages = [
-
-        [
-            'icon' => 'bi-database-fill',
-            'class' => 'orange',
-            'title' => 'Data Terintegrasi',
-            'text' => 'Semua informasi bisnis tersimpan dalam satu sistem yang saling terhubung.',
-        ],
-
-        [
-            'icon' => 'bi-lightning-charge-fill',
-            'class' => 'blue',
-            'title' => 'Laporan Lebih Cepat',
-            'text' => 'Hasilkan laporan bisnis secara praktis tanpa proses manual yang panjang.',
-        ],
-
-        [
-            'icon' => 'bi-shield-check',
-            'class' => 'green',
-            'title' => 'Aman & Terpercaya',
-            'text' => 'Data bisnis Anda terlindungi dengan sistem keamanan yang lebih baik.',
-        ],
-
-        [
-            'icon' => 'bi-headset',
-            'class' => 'purple',
-            'title' => 'Dukungan Tim Profesional',
-            'text' => 'Tim Akunta siap membantu Anda ketika membutuhkan dukungan.',
-        ],
-
-    ];
+    })->values()->all();
 
 @endphp
 
@@ -405,121 +239,35 @@
 
 
 @php
-    $highlightSlides = [
+    
+        $highlightSlides = $highlightSlides->map(
+            function ($feature) use ($imageUrl) {
 
-        [
-            'name' => 'Dashboard',
-            'title' => 'Dashboard Bisnis<br>dalam Satu Tampilan',
-            'description' => 'Pantau seluruh aktivitas bisnis Anda secara real-time dengan dashboard yang informatif, ringkas, dan mudah dipahami.',
-            'image' => asset('assets/fitur-baru/ft-1.webp'),
-            'slug' => 'dashboard',
-            'bullets' => [
-                'Ringkasan keuangan real-time',
-                'Grafik dan laporan interaktif',
-                'Akses cepat ke fitur utama',
-                'Notifikasi aktivitas penting',
-            ],
-        ],
+                return [
+                    'name' => $feature->name,
 
-        [
-            'name' => 'Buku Besar',
-            'title' => 'Pencatatan Keuangan<br>Lebih Terstruktur',
-            'description' => 'Kelola akun perkiraan, jurnal umum, saldo akun, dan histori transaksi secara lebih lengkap.',
-            'image' => asset('assets/fitur-baru/ft-2.webp'),
-            'slug' => 'buku-besar',
-            'bullets' => [
-                'Kelola akun perkiraan',
-                'Pencatatan jurnal umum',
-                'Pantau histori transaksi',
-                'Informasi saldo lebih terstruktur',
-            ],
-        ],
+                    'title' => $feature->featured_title
+                        ?: $feature->name,
 
-        [
-            'name' => 'Kas & Bank',
-            'title' => 'Kelola Arus Kas<br>dengan Lebih Mudah',
-            'description' => 'Kelola kas, rekening bank, penerimaan, pembayaran, transfer, dan rekonsiliasi bank dalam satu sistem.',
-            'image' => asset('assets/fitur-baru/ft-3.webp'),
-            'slug' => 'kas-bank',
-            'bullets' => [
-                'Pantau kas dan rekening bank',
-                'Penerimaan dan pembayaran',
-                'Transfer antar rekening',
-                'Rekonsiliasi transaksi bank',
-            ],
-        ],
+                    'description' => $feature->featured_description
+                        ?: $feature->description,
 
-        [
-            'name' => 'Persediaan',
-            'title' => 'Pantau Persediaan<br>Secara Real-time',
-            'description' => 'Pantau barang, gudang, pergerakan stok, dan kebutuhan persediaan bisnis secara lebih mudah.',
-            'image' => asset('assets/fitur-baru/ft-4.webp'),
-            'slug' => 'persediaan',
-            'bullets' => [
-                'Pantau stok barang',
-                'Kelola beberapa gudang',
-                'Pemindahan dan penyesuaian stok',
-                'Pantau stok minimum',
-            ],
-        ],
+                    'image' => $imageUrl(
+                        $feature->featured_image ?: $feature->image
+                    ),
 
-        [
-            'name' => 'Pembelian',
-            'title' => 'Kelola Pembelian<br>Lebih Terstruktur',
-            'description' => 'Kelola pemasok, pesanan pembelian, penerimaan barang, faktur, pembayaran, dan retur.',
-            'image' => asset('assets/fitur-baru/ft-5.webp'),
-            'slug' => 'pembelian',
-            'bullets' => [
-                'Kelola informasi pemasok',
-                'Pantau pesanan pembelian',
-                'Penerimaan barang',
-                'Faktur dan pembayaran',
-            ],
-        ],
+                    'slug' => $feature->slug,
 
-        [
-            'name' => 'Penjualan',
-            'title' => 'Kelola Penjualan<br>dalam Satu Sistem',
-            'description' => 'Kelola pelanggan, pesanan, pengiriman, faktur, dan penerimaan pembayaran dengan lebih terstruktur.',
-            'image' => asset('assets/fitur-baru/ft-6.webp'),
-            'slug' => 'penjualan',
-            'bullets' => [
-                'Kelola data pelanggan',
-                'Pantau pesanan penjualan',
-                'Pengiriman dan faktur',
-                'Pantau penerimaan pembayaran',
-            ],
-        ],
+                    'bullets' => $feature->featured_points ?? [],
 
-        [
-            'name' => 'Aset Tetap',
-            'title' => 'Kelola Aset Perusahaan<br>dengan Lebih Rapi',
-            'description' => 'Pantau aset tetap perusahaan mulai dari informasi aset, penyusutan, perubahan hingga lokasi aset.',
-            'image' => asset('assets/fitur-baru/ft-7.webp'),
-            'slug' => 'aset-tetap',
-            'bullets' => [
-                'Kelola informasi aset',
-                'Pantau nilai dan penyusutan',
-                'Kelola lokasi aset',
-                'Catat perubahan aset',
-            ],
-        ],
+                    'url' => route('feature.detail', [
+                        'slug' => $feature->slug,
+                    ]),
+                ];
 
-        [
-            'name' => 'Laporan',
-            'title' => 'Laporan Bisnis<br>Lebih Lengkap',
-            'description' => 'Akses berbagai laporan bisnis untuk membantu proses evaluasi dan pengambilan keputusan.',
-            'image' => asset('assets/fitur-baru/ft-9.webp'),
-            'slug' => 'laporan',
-            'bullets' => [
-                'Laporan keuangan',
-                'Laporan penjualan',
-                'Informasi utang dan piutang',
-                'Laporan persediaan',
-            ],
-        ],
-
-    ];
+            }
+        )->values()->all();
+    
 @endphp
 
 {{-- =====================================================
@@ -529,6 +277,7 @@
 {{-- =====================================================
     FEATURE HIGHLIGHT SLIDER
 ===================================================== --}}
+@if(count($highlightSlides) > 0)
 
 <section class="ak-feature-highlight" id="feature-highlight">
 
@@ -567,8 +316,8 @@
                     </span>
 
 
-                    <h2 id="highlightTitle">
-                        {!! $highlightSlides[0]['title'] !!}
+                    <h2 id="highlightTitle" style="white-space: pre-line;">
+                        {{ $highlightSlides[0]['title'] }}
                     </h2>
 
 
@@ -644,7 +393,7 @@
     </div>
 
 </section>
-
+@endif
 
 
 
@@ -726,8 +475,15 @@
 
                             <div class="ak-feature-card-top">
 
-                                <span class="ak-feature-card-icon {{ $feature['class'] }}">
+                                <span
+                                    class="ak-feature-card-icon {{ $feature['class'] }}"
+                                    style="
+                                        color: {{ $feature['icon_color'] }};
+                                        background: {{ $feature['icon_background'] }};
+                                    ">
+
                                     <i class="bi {{ $feature['icon'] }}"></i>
+
                                 </span>
 
                                 <div class="ak-feature-card-copy">
@@ -748,7 +504,7 @@
                             <div class="ak-feature-card-preview">
 
                                 <img
-                                    src="{{ asset('assets/fitur-baru/' . $feature['image']) }}"
+                                    src="{{ $feature['image'] }}"
                                     alt="{{ $feature['title'] }} Akunta"
                                     loading="lazy"
                                     decoding="async">
@@ -811,11 +567,14 @@
 
                 @foreach($settings as $item)
 
-                    <a
-                        href="{{ url('/produk-fitur/' . $item['slug']) }}"
-                        class="ak-setting-card">
+                    <article class="ak-setting-card">
 
-                        <span class="ak-setting-icon {{ $item['class'] }}">
+                        <span
+                            class="ak-setting-icon"
+                            style="
+                                color: {{ $item['icon_color'] }};
+                                background: {{ $item['icon_background'] }};
+                            ">
                             <i class="bi {{ $item['icon'] }}"></i>
                         </span>
 
@@ -829,7 +588,7 @@
 
                         
 
-                    </a>
+                    </article>
 
                 @endforeach
 
@@ -875,7 +634,12 @@
 
                 <article class="ak-advantage-card">
 
-                    <span class="ak-advantage-icon {{ $item['class'] }}">
+                    <span
+                        class="ak-advantage-icon"
+                        style="
+                            color: {{ $item['icon_color'] }};
+                            background: {{ $item['icon_background'] }};
+                        ">
                         <i class="bi {{ $item['icon'] }}"></i>
                     </span>
 
@@ -904,7 +668,9 @@
 <script>
 document.addEventListener('DOMContentLoaded', function () {
 
-    const slides = @json($highlightSlides);
+    const slides = {{ \Illuminate\Support\Js::from($highlightSlides) }};
+
+if (slides.length > 0) {
 
 /* PRELOAD SEMUA GAMBAR */
 slides.forEach(function (slide) {
@@ -1021,7 +787,7 @@ let isAnimating = false;
             image.src = slide.image;
             image.alt = slide.name + ' Akunta';
 
-            title.innerHTML = slide.title;
+            title.textContent  = slide.title;
 
             description.textContent =
                 slide.description;
@@ -1042,9 +808,7 @@ let isAnimating = false;
             });
 
 
-            link.href =
-                "{{ url('/produk-fitur') }}/" +
-                slide.slug;
+            link.href = slide.url;
 
 
             /* UPDATE DOT */
@@ -1113,6 +877,10 @@ let isAnimating = false;
 
     function startAutoSlide() {
 
+        if (slides.length <= 1) {
+            return;
+        }
+
         autoSlide = setInterval(function () {
 
             changeSlide(currentSlide + 1);
@@ -1158,6 +926,7 @@ let isAnimating = false;
 
         }
     );
+}
     /* =========================================
     FILTER FEATURE CATEGORY
     ========================================= */

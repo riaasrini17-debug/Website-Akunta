@@ -8,6 +8,10 @@ use App\Models\CompanyValue;
 use App\Models\HomeHero;
 use App\Models\CompanyTimeline;
 use App\Models\Client;
+use App\Models\FeatureCategory;
+use App\Models\ProductFeature;
+use App\Models\FeatureSetting;
+use App\Models\FeatureAdvantage;
 
 class SiteController extends Controller
 {
@@ -52,10 +56,53 @@ class SiteController extends Controller
         ));
     }
 
-    public function features()
-    {
-        return view('public.features');
-    }
+    /* =====================================================
+   PRODUK & FITUR
+===================================================== */
+
+public function features()
+{
+    $categories = FeatureCategory::query()
+        ->where('is_active', true)
+        ->orderBy('sort_order', 'asc')
+        ->orderBy('id', 'asc')
+        ->get();
+
+    $features = ProductFeature::query()
+        ->with('category')
+        ->where('is_active', true)
+        ->where('show_on_catalog', true)
+        ->orderBy('sort_order', 'asc')
+        ->orderBy('id', 'asc')
+        ->get();
+
+    $highlightSlides = ProductFeature::query()
+        ->where('is_active', true)
+        ->where('show_on_featured', true)
+        ->orderBy('featured_sort_order', 'asc')
+        ->orderBy('id', 'asc')
+        ->get();
+
+    $settings = FeatureSetting::query()
+        ->where('is_active', true)
+        ->orderBy('sort_order', 'asc')
+        ->orderBy('id', 'asc')
+        ->get();
+
+        $advantages = FeatureAdvantage::query()
+        ->where('is_active', true)
+        ->orderBy('sort_order', 'asc')
+        ->orderBy('id', 'asc')
+        ->get();
+
+    return view('public.features', compact(
+        'categories',
+        'features',
+        'highlightSlides',
+        'settings',
+        'advantages'
+    ));
+}
 
 
     /* =====================================================
@@ -64,424 +111,67 @@ class SiteController extends Controller
 
     public function featureDetail($slug)
     {
-        $features = [
+        $product = ProductFeature::query()
+            ->where('slug', $slug)
+            ->where('is_active', true)
+            ->firstOrFail();
 
-            'dashboard' => [
-                'name' => 'Dashboard',
-                'title' => 'Pantau Bisnis dalam Satu Tampilan',
-                'description' => 'Pantau ringkasan informasi penting bisnis melalui dashboard yang informatif, ringkas, dan mudah dipahami.',
-                'image' => 'ft-1.webp',
-                'icon' => 'bi-house-door-fill',
-                'color' => 'orange',
+        $feature = $this->formatFeatureDetail($product);
 
-                'bullets' => [
-                    'Ringkasan keuangan real-time',
-                    'Grafik dan laporan interaktif',
-                    'Akses cepat ke fitur utama',
-                    'Notifikasi aktivitas penting',
-                ],
-
-                'modules' => [
-                    [
-                        'icon' => 'bi-pie-chart-fill',
-                        'title' => 'Ringkasan Bisnis',
-                        'text' => 'Lihat informasi utama bisnis dalam satu tampilan.',
-                    ],
-                    [
-                        'icon' => 'bi-bar-chart-fill',
-                        'title' => 'Grafik Pendapatan',
-                        'text' => 'Pantau perkembangan pendapatan secara visual.',
-                    ],
-                    [
-                        'icon' => 'bi-receipt',
-                        'title' => 'Transaksi Terbaru',
-                        'text' => 'Lihat aktivitas transaksi terbaru dengan cepat.',
-                    ],
-                    [
-                        'icon' => 'bi-bell-fill',
-                        'title' => 'Notifikasi',
-                        'text' => 'Dapatkan informasi aktivitas penting bisnis.',
-                    ],
-                ],
-            ],
-
-
-            'buku-besar' => [
-                'name' => 'Buku Besar',
-                'title' => 'Pencatatan Keuangan Lebih Terstruktur',
-                'description' => 'Kelola akun, jurnal, dan histori transaksi bisnis secara lebih terstruktur dalam satu sistem.',
-                'image' => 'ft-2.webp',
-                'icon' => 'bi-journal-bookmark-fill',
-                'color' => 'blue',
-
-                'bullets' => [
-                    'Kelola akun perkiraan',
-                    'Pencatatan jurnal umum',
-                    'Pantau histori transaksi',
-                    'Informasi saldo lebih terstruktur',
-                ],
-
-                'modules' => [
-                    [
-                        'icon' => 'bi-list-ul',
-                        'title' => 'Akun Perkiraan',
-                        'text' => 'Kelola daftar akun perusahaan.',
-                    ],
-                    [
-                        'icon' => 'bi-journal-text',
-                        'title' => 'Jurnal Umum',
-                        'text' => 'Catat transaksi jurnal perusahaan.',
-                    ],
-                    [
-                        'icon' => 'bi-clock-history',
-                        'title' => 'Histori Akun',
-                        'text' => 'Pantau riwayat transaksi setiap akun.',
-                    ],
-                    [
-                        'icon' => 'bi-activity',
-                        'title' => 'Aktivitas Jurnal',
-                        'text' => 'Lihat aktivitas pencatatan jurnal.',
-                    ],
-                ],
-            ],
-
-
-            'kas-bank' => [
-                'name' => 'Kas & Bank',
-                'title' => 'Kelola Arus Kas dengan Lebih Mudah',
-                'description' => 'Kelola transaksi kas dan rekening bank perusahaan secara lebih teratur dan terintegrasi.',
-                'image' => 'ft-3.webp',
-                'icon' => 'bi-wallet-fill',
-                'color' => 'green',
-
-                'bullets' => [
-                    'Pantau kas dan rekening bank',
-                    'Catat penerimaan dan pembayaran',
-                    'Transfer antar rekening',
-                    'Rekonsiliasi transaksi bank',
-                ],
-
-                'modules' => [
-                    [
-                        'icon' => 'bi-arrow-up-right-circle',
-                        'title' => 'Pembayaran',
-                        'text' => 'Kelola transaksi pembayaran perusahaan.',
-                    ],
-                    [
-                        'icon' => 'bi-arrow-down-left-circle',
-                        'title' => 'Penerimaan',
-                        'text' => 'Catat penerimaan dana bisnis.',
-                    ],
-                    [
-                        'icon' => 'bi-arrow-left-right',
-                        'title' => 'Transfer Bank',
-                        'text' => 'Kelola transfer dana antar rekening.',
-                    ],
-                    [
-                        'icon' => 'bi-clock-history',
-                        'title' => 'Histori Bank',
-                        'text' => 'Lihat riwayat transaksi rekening bank.',
-                    ],
-                    [
-                        'icon' => 'bi-check-circle',
-                        'title' => 'Rekonsiliasi Bank',
-                        'text' => 'Cocokkan transaksi dengan data rekening.',
-                    ],
-                ],
-            ],
-
-
-            'persediaan' => [
-                'name' => 'Persediaan',
-                'title' => 'Pantau Persediaan Secara Real-time',
-                'description' => 'Kelola barang, stok, gudang, dan pergerakan persediaan dalam satu sistem.',
-                'image' => 'ft-4.webp',
-                'icon' => 'bi-box-seam-fill',
-                'color' => 'yellow',
-
-                'bullets' => [
-                    'Pantau stok barang',
-                    'Kelola gudang',
-                    'Catat pergerakan barang',
-                    'Pantau stok minimum',
-                ],
-
-                'modules' => [
-                    [
-                        'icon' => 'bi-box',
-                        'title' => 'Barang & Jasa',
-                        'text' => 'Kelola data barang dan jasa perusahaan.',
-                    ],
-                    [
-                        'icon' => 'bi-building',
-                        'title' => 'Gudang',
-                        'text' => 'Kelola lokasi penyimpanan persediaan.',
-                    ],
-                    [
-                        'icon' => 'bi-arrow-left-right',
-                        'title' => 'Pemindahan Barang',
-                        'text' => 'Kelola perpindahan barang antar lokasi.',
-                    ],
-                    [
-                        'icon' => 'bi-clipboard-check',
-                        'title' => 'Stok Opname',
-                        'text' => 'Lakukan pengecekan stok aktual.',
-                    ],
-                ],
-            ],
-
-
-            'pembelian' => [
-                'name' => 'Pembelian',
-                'title' => 'Kelola Proses Pembelian Lebih Terstruktur',
-                'description' => 'Kelola proses pembelian mulai dari pemasok, pesanan, penerimaan barang hingga pembayaran.',
-                'image' => 'ft-5.webp',
-                'icon' => 'bi-cart-fill',
-                'color' => 'purple',
-
-                'bullets' => [
-                    'Kelola informasi pemasok',
-                    'Pantau pesanan pembelian',
-                    'Catat penerimaan barang',
-                    'Kelola faktur dan pembayaran',
-                ],
-
-                'modules' => [
-                    [
-                        'icon' => 'bi-person-badge',
-                        'title' => 'Pemasok',
-                        'text' => 'Kelola informasi pemasok bisnis.',
-                    ],
-                    [
-                        'icon' => 'bi-cart-check',
-                        'title' => 'Pesanan Pembelian',
-                        'text' => 'Kelola pesanan kepada pemasok.',
-                    ],
-                    [
-                        'icon' => 'bi-box-arrow-in-down',
-                        'title' => 'Penerimaan Barang',
-                        'text' => 'Catat barang yang diterima perusahaan.',
-                    ],
-                    [
-                        'icon' => 'bi-file-earmark-text',
-                        'title' => 'Faktur Pembelian',
-                        'text' => 'Kelola faktur transaksi pembelian.',
-                    ],
-                    [
-                        'icon' => 'bi-credit-card',
-                        'title' => 'Pembayaran',
-                        'text' => 'Pantau pembayaran kepada pemasok.',
-                    ],
-                    [
-                        'icon' => 'bi-arrow-return-left',
-                        'title' => 'Retur Pembelian',
-                        'text' => 'Kelola pengembalian barang pembelian.',
-                    ],
-                ],
-            ],
-
-
-            'penjualan' => [
-                'name' => 'Penjualan',
-                'title' => 'Kelola Penjualan dalam Satu Sistem',
-                'description' => 'Kelola pelanggan, pesanan, pengiriman, faktur, dan penerimaan pembayaran dalam satu sistem.',
-                'image' => 'ft-6.webp',
-                'icon' => 'bi-tag-fill',
-                'color' => 'red',
-
-                'bullets' => [
-                    'Kelola data pelanggan',
-                    'Pantau pesanan penjualan',
-                    'Kelola faktur',
-                    'Pantau pembayaran pelanggan',
-                ],
-
-                'modules' => [
-                    [
-                        'icon' => 'bi-people',
-                        'title' => 'Pelanggan',
-                        'text' => 'Kelola informasi pelanggan.',
-                    ],
-                    [
-                        'icon' => 'bi-cart-check',
-                        'title' => 'Pesanan Penjualan',
-                        'text' => 'Kelola pesanan dari pelanggan.',
-                    ],
-                    [
-                        'icon' => 'bi-truck',
-                        'title' => 'Pengiriman',
-                        'text' => 'Pantau proses pengiriman pesanan.',
-                    ],
-                    [
-                        'icon' => 'bi-receipt',
-                        'title' => 'Faktur Penjualan',
-                        'text' => 'Kelola faktur transaksi penjualan.',
-                    ],
-                    [
-                        'icon' => 'bi-cash-coin',
-                        'title' => 'Penerimaan',
-                        'text' => 'Catat pembayaran dari pelanggan.',
-                    ],
-                    [
-                        'icon' => 'bi-arrow-return-left',
-                        'title' => 'Retur Penjualan',
-                        'text' => 'Kelola retur transaksi penjualan.',
-                    ],
-                ],
-            ],
-
-
-            'aset-tetap' => [
-                'name' => 'Aset Tetap',
-                'title' => 'Kelola Aset Perusahaan dengan Lebih Rapi',
-                'description' => 'Kelola aset tetap, nilai perolehan, penyusutan, perubahan, dan lokasi aset perusahaan.',
-                'image' => 'ft-7.webp',
-                'icon' => 'bi-building-fill',
-                'color' => 'blue',
-
-                'bullets' => [
-                    'Kelola informasi aset',
-                    'Pantau nilai dan penyusutan',
-                    'Kelola lokasi aset',
-                    'Catat perubahan aset',
-                ],
-
-                'modules' => [
-                    [
-                        'icon' => 'bi-tags',
-                        'title' => 'Kategori Aset',
-                        'text' => 'Kelompokkan aset berdasarkan kategori.',
-                    ],
-                    [
-                        'icon' => 'bi-building',
-                        'title' => 'Aset Tetap',
-                        'text' => 'Kelola seluruh data aset perusahaan.',
-                    ],
-                    [
-                        'icon' => 'bi-graph-down',
-                        'title' => 'Penyusutan',
-                        'text' => 'Pantau nilai penyusutan aset.',
-                    ],
-                    [
-                        'icon' => 'bi-geo-alt',
-                        'title' => 'Lokasi Aset',
-                        'text' => 'Pantau aset berdasarkan lokasi.',
-                    ],
-                ],
-            ],
-
-
-            'manajemen-perusahaan' => [
-                'name' => 'Manajemen Perusahaan',
-                'title' => 'Kelola Operasional Perusahaan Lebih Efisien',
-                'description' => 'Kelola profil, pengguna, hak akses, serta berbagai kebutuhan administrasi perusahaan.',
-                'image' => 'ft-8.webp',
-                'icon' => 'bi-people-fill',
-                'color' => 'violet',
-
-                'bullets' => [
-                    'Kelola profil perusahaan',
-                    'Kelola pengguna',
-                    'Atur hak akses',
-                    'Pengaturan bisnis lebih fleksibel',
-                ],
-
-                'modules' => [
-                    [
-                        'icon' => 'bi-building',
-                        'title' => 'Profil Perusahaan',
-                        'text' => 'Kelola informasi perusahaan.',
-                    ],
-                    [
-                        'icon' => 'bi-people',
-                        'title' => 'Pengguna',
-                        'text' => 'Kelola pengguna sistem.',
-                    ],
-                    [
-                        'icon' => 'bi-shield-check',
-                        'title' => 'Hak Akses',
-                        'text' => 'Atur role dan permission pengguna.',
-                    ],
-                    [
-                        'icon' => 'bi-gear-fill',
-                        'title' => 'Pengaturan',
-                        'text' => 'Sesuaikan pengaturan bisnis.',
-                    ],
-                ],
-            ],
-
-
-            'laporan' => [
-                'name' => 'Laporan',
-                'title' => 'Informasi Bisnis dalam Laporan yang Lengkap',
-                'description' => 'Akses berbagai laporan bisnis untuk membantu proses evaluasi dan pengambilan keputusan.',
-                'image' => 'ft-9.webp',
-                'icon' => 'bi-bar-chart-fill',
-                'color' => 'green',
-
-                'bullets' => [
-                    'Laporan keuangan terstruktur',
-                    'Laporan penjualan',
-                    'Informasi utang dan piutang',
-                    'Laporan persediaan',
-                ],
-
-                'modules' => [
-                    [
-                        'icon' => 'bi-graph-up',
-                        'title' => 'Laporan Keuangan',
-                        'text' => 'Pantau kondisi keuangan perusahaan.',
-                    ],
-                    [
-                        'icon' => 'bi-cart3',
-                        'title' => 'Laporan Penjualan',
-                        'text' => 'Evaluasi aktivitas penjualan.',
-                    ],
-                    [
-                        'icon' => 'bi-wallet2',
-                        'title' => 'Laporan Utang',
-                        'text' => 'Pantau kewajiban bisnis.',
-                    ],
-                    [
-                        'icon' => 'bi-cash-stack',
-                        'title' => 'Laporan Piutang',
-                        'text' => 'Pantau piutang pelanggan.',
-                    ],
-                    [
-                        'icon' => 'bi-box-seam',
-                        'title' => 'Laporan Persediaan',
-                        'text' => 'Pantau kondisi persediaan.',
-                    ],
-                    [
-                        'icon' => 'bi-journal-text',
-                        'title' => 'Laporan Buku Besar',
-                        'text' => 'Lihat informasi buku besar.',
-                    ],
-                ],
-            ],
-
-        ];
-
-
-        if (!isset($features[$slug])) {
-            abort(404);
-        }
-
-
-        $feature = $features[$slug];
-
-
-        $relatedFeatures = collect($features)
-            ->except($slug)
-            ->take(4)
+        $relatedFeatures = ProductFeature::query()
+            ->where('is_active', true)
+            ->where('show_on_catalog', true)
+            ->where('id', '!=', $product->id)
+            ->orderBy('sort_order', 'asc')
+            ->orderBy('id', 'asc')
+            ->limit(4)
+            ->get()
+            ->mapWithKeys(function (ProductFeature $item) {
+                return [
+                    $item->slug => $this->formatFeatureDetail($item),
+                ];
+            })
             ->all();
-
 
         return view('public.feature-detail', [
             'feature' => $feature,
             'relatedFeatures' => $relatedFeatures,
             'slug' => $slug,
         ]);
+    }
+
+
+    /* =====================================================
+    FORMAT DATA DETAIL FITUR
+    ===================================================== */
+
+    private function formatFeatureDetail(
+        ProductFeature $product
+    ): array {
+        $sections = $product->detail_sections ?? [];
+
+        return [
+            'name' => $product->name,
+
+            'title' => $product->detail_title
+                ?: $product->name,
+
+            'description' => $product->detail_description
+                ?: $product->description,
+
+            'image' => $product->detail_image
+                ?: $product->image,
+
+            'icon' => $product->icon,
+
+            'color' => $sections['color'] ?? 'orange',
+
+            'bullets' => $sections['bullets'] ?? [],
+
+            'modules' => $sections['modules'] ?? [],
+
+            'slug' => $product->slug,
+        ];
     }
 
 
