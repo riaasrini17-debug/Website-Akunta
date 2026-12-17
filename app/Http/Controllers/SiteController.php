@@ -15,6 +15,7 @@ use App\Models\FeatureAdvantage;
 use App\Models\PricingPlan;
 use App\Models\PricingPlanPeriod;
 use App\Models\PricingComparison;
+use App\Models\Testimonial;
 
 class SiteController extends Controller
 {
@@ -219,8 +220,18 @@ public function features()
             ->orderBy('sort_order', 'asc')
             ->orderBy('id', 'asc')
             ->get();
+        
+        $testimonials = Testimonial::query()
+            ->where('is_active', true)
+            ->where('show_on_portfolio', true)
+            ->orderBy('sort_order')
+            ->orderBy('id')
+            ->get();
 
-        return view('public.portfolio', compact('clients'));
+        return view('public.portfolio', compact(
+            'clients',
+            'testimonials'
+        ));
     }
 
     public function blog()

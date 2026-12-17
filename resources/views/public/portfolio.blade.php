@@ -102,32 +102,7 @@
         ];
 
 
-        $testimonials = [
-            [
-                'name' => 'Andi Pratama',
-                'role' => 'CEO, Kopi Senja',
-                'image' => 'testi-andi.webp',
-                'text' => 'Akunta sangat membantu kami dalam mengelola keuangan. Laporannya lengkap dan mudah dipahami.',
-            ],
-            [
-                'name' => 'Sari Melati',
-                'role' => 'Founder, Bloom Studio',
-                'image' => 'testi-sari.webp',
-                'text' => 'Tampilannya simpel dan fiturnya lengkap. Proses pencatatan keuangan menjadi jauh lebih mudah dan efisien.',
-            ],
-            [
-                'name' => 'Budi Santoso',
-                'role' => 'Owner, Santoso Teknik',
-                'image' => 'testi-budi.webp',
-                'text' => 'Tim support-nya responsif dan sangat membantu. Bisnis kami sekarang jauh lebih teratur dan efisien.',
-            ],
-            [
-                'name' => 'Dewi Ayu',
-                'role' => 'Owner, Bali District',
-                'image' => 'testi-ratna.png',
-                'text' => 'Pengelolaan bisnis menjadi lebih mudah dan informasi keuangan kami sekarang lebih gampang dipahami.',
-            ],
-        ];
+        
 
     @endphp
 
@@ -460,7 +435,7 @@
     {{-- =====================================================
         TESTIMONIAL SLIDER
     ===================================================== --}}
-
+    @if ($testimonials->isNotEmpty())
     <section class="ak-testimonial-section">
 
 
@@ -513,7 +488,11 @@
 
 
                                     <img
-                                        src="{{ asset('assets/testi/' . $testi['image']) }}"
+                                        src="{{ empty($testi['image'])
+                                            ? 'data:image/svg+xml,' . rawurlencode('<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><rect width="100" height="100" fill="#F1F5F9"/><circle cx="50" cy="35" r="18" fill="#94A3B8"/><ellipse cx="50" cy="90" rx="35" ry="30" fill="#94A3B8"/></svg>')
+                                            : (str_starts_with($testi['image'], 'assets/')
+                                                ? asset($testi['image'])
+                                                : asset('storage/' . $testi['image'])) }}"
                                         alt="{{ $testi['name'] }}"
                                         loading="lazy"
                                         decoding="async">
@@ -543,7 +522,11 @@
 
 
                                 <div class="testimonial-stars">
-                                    ★★★★★
+                                    @php
+                                        $rating = max(1, min(5, (int) $testi['rating']));
+                                    @endphp
+
+                                    {{ str_repeat('★', $rating) }}{{ str_repeat('☆', 5 - $rating) }}
                                 </div>
 
 
@@ -585,6 +568,7 @@
 
 
     </section>
+    @endif
 
 
 
