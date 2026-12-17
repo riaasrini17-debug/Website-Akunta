@@ -12,6 +12,9 @@ use App\Models\FeatureCategory;
 use App\Models\ProductFeature;
 use App\Models\FeatureSetting;
 use App\Models\FeatureAdvantage;
+use App\Models\PricingPlan;
+use App\Models\PricingPlanPeriod;
+use App\Models\PricingComparison;
 
 class SiteController extends Controller
 {
@@ -177,7 +180,35 @@ public function features()
 
     public function pricing()
     {
-        return view('public.pricing');
+        $packages = PricingPlanPeriod::query()
+            ->with('plan')
+            ->where('is_active', true)
+            ->whereHas('plan', function ($query) {
+                $query->where('is_active', true);
+            })
+            ->orderBy('sort_order')
+            ->orderBy('id')
+            ->get()
+            ->groupBy('period');
+
+        $comparisonPlans = PricingPlan::query()
+            ->where('is_active', true)
+            ->orderBy('sort_order')
+            ->orderBy('id')
+            ->get();
+
+        $comparison = PricingComparison::query()
+            ->with('values')
+            ->where('is_active', true)
+            ->orderBy('sort_order')
+            ->orderBy('id')
+            ->get();
+
+        return view('public.pricing', compact(
+            'packages',
+            'comparisonPlans',
+            'comparison'
+        ));
     }
 
     public function portfolio()

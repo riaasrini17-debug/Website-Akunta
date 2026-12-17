@@ -12,76 +12,9 @@
 @php
     $whatsappNumber = '6281234567890';
 
-    $packages = [
-        [
-            'name' => 'Paket UMKM',
-            'short_name' => 'UMKM',
-            'icon' => 'bi-shop',
-            'desc' => 'Cocok untuk memulai bisnis Anda',
-            'monthly' => 'Rp 99.000',
-            'yearly' => 'Rp 950.400',
-            'features' => [
-                'Dashboard',
-                'Kas & Bank',
-                'Penjualan',
-                'Pembelian',
-                'Persediaan',
-                'Laporan Keuangan Dasar',
-                '1 Pengguna',
-            ],
-        ],
+    
 
-        [
-            'name' => 'Paket Bisnis',
-            'short_name' => 'Bisnis',
-            'icon' => 'bi-briefcase-fill',
-            'desc' => 'Pilihan terbaik untuk bisnis berkembang',
-            'monthly' => 'Rp 299.000',
-            'yearly' => 'Rp 2.880.000',
-            'popular' => true,
-            'features' => [
-                'Semua fitur UMKM',
-                'Laporan Keuangan Lengkap',
-                'Manajemen Pengguna',
-                'Manajemen Produk & Pelanggan',
-                'Integrasi Rekening Bank',
-                'Transaksi Berulang',
-                'Maksimal 5 Pengguna',
-            ],
-        ],
-
-        [
-            'name' => 'Paket Pro Bisnis',
-            'short_name' => 'Pro Bisnis',
-            'icon' => 'bi-buildings-fill',
-            'desc' => 'Untuk kebutuhan bisnis yang lebih kompleks',
-            'price' => 'Hubungi Kami',
-            'features' => [
-                'Semua fitur Bisnis',
-                'Pengguna tanpa batas',
-                'Multi-cabang',
-                'Integrasi sistem tambahan',
-                'Custom laporan',
-                'Prioritas dukungan',
-                'Solusi sesuai kebutuhan bisnis',
-            ],
-        ],
-    ];
-
-    $comparison = [
-        ['feature' => 'Dashboard', 'umkm' => true, 'bisnis' => true, 'pro' => true],
-        ['feature' => 'Kas & Bank', 'umkm' => true, 'bisnis' => true, 'pro' => true],
-        ['feature' => 'Penjualan', 'umkm' => true, 'bisnis' => true, 'pro' => true],
-        ['feature' => 'Pembelian', 'umkm' => true, 'bisnis' => true, 'pro' => true],
-        ['feature' => 'Persediaan', 'umkm' => true, 'bisnis' => true, 'pro' => true],
-        ['feature' => 'Buku Besar', 'umkm' => false, 'bisnis' => true, 'pro' => true],
-        ['feature' => 'Laporan Keuangan', 'umkm' => false, 'bisnis' => true, 'pro' => true],
-        ['feature' => 'Manajemen Pengguna', 'umkm' => '1 pengguna', 'bisnis' => 'Maks. 5 pengguna', 'pro' => 'Tanpa batas'],
-        ['feature' => 'Integrasi Rekening Bank', 'umkm' => false, 'bisnis' => true, 'pro' => true],
-        ['feature' => 'Multi-cabang', 'umkm' => false, 'bisnis' => false, 'pro' => true],
-        ['feature' => 'Custom Laporan', 'umkm' => false, 'bisnis' => false, 'pro' => true],
-        ['feature' => 'Dedicated Account Manager', 'umkm' => false, 'bisnis' => false, 'pro' => true],
-    ];
+    
 
     $priceFaqs = [
         'Apakah ada biaya tambahan selain biaya langganan?',
@@ -226,127 +159,175 @@
 
             </button>
 
-            <span class="discount-pill">
-                Hemat 20%
-            </span>
+            @php
+                $discounts = [];
+
+                foreach ($packages->get('monthly', collect()) as $monthly) {
+
+                    $yearly = $packages->get('yearly', collect())
+                        ->firstWhere(
+                            'pricing_plan_id',
+                            $monthly->pricing_plan_id
+                        );
+
+                    if (
+                        $yearly &&
+                        !$monthly->is_custom_price &&
+                        !$yearly->is_custom_price &&
+                        $monthly->price > 0 &&
+                        $yearly->price !== null
+                    ) {
+                        $discounts[] = (
+                            1 - ($yearly->price / ($monthly->price * 12))
+                        ) * 100;
+                    }
+                }
+
+                $maxDiscount = floor(
+                    round(max([0, ...$discounts]), 8)
+                );
+            @endphp
+
+            @if ($maxDiscount > 0)
+
+                <span class="discount-pill">
+                    Hemat hingga {{ $maxDiscount }}%
+                </span>
+
+            @endif
 
         </div>
 
 
         {{-- PACKAGE CARDS --}}
-        <div class="row g-4 ak-pricing-cards">
 
-            @foreach ($packages as $package)
+        @foreach (['monthly' => 'bulan', 'yearly' => 'tahun'] as $period => $periodLabel)
 
-                <div class="col-lg-4">
+            <div
+                class="row g-4 ak-pricing-cards
+                {{ $period === 'yearly' ? 'd-none' : '' }}"
+                data-price-period="{{ $period }}">
 
-                    <article
-                        class="ak-price-card
-                        {{ isset($package['popular']) ? 'is-popular' : '' }}">
+                @forelse ($packages->get($period, collect()) as $package)
 
-                        @if(isset($package['popular']))
+                    <div class="col-lg-4">
 
-                            <div class="ak-popular-badge">
-                                ★ Paling Populer
-                            </div>
+                        <article
+                            class="ak-price-card
+                            {{ $package->is_popular ? 'is-popular' : '' }}">
 
-                        @endif
+                            @if ($package->is_popular)
 
-
-                        <div class="ak-package-head">
-
-                            <div class="ak-package-icon">
-                                <i class="bi {{ $package['icon'] }}"></i>
-                            </div>
-
-                            <div>
-
-                                <h3>
-                                    {{ $package['name'] }}
-                                </h3>
-
-                                <p>
-                                    {{ $package['desc'] }}
-                                </p>
-
-                            </div>
-
-                        </div>
-
-
-                        <div class="ak-package-price">
-
-                            @if($package['short_name'] === 'Pro Bisnis')
-
-                                <strong>
-                                    Hubungi Kami
-                                </strong>
-
-                            @else
-
-                                <strong class="monthly-price">
-                                    {{ $package['monthly'] }}
-                                </strong>
-
-                                <strong class="yearly-price d-none">
-                                    {{ $package['yearly'] }}
-                                </strong>
-
-                                <span>
-                                    /
-                                    <small class="period">
-                                        bulan
-                                    </small>
-                                </span>
+                                <div class="ak-popular-badge">
+                                    ★ {{ $package->popular_label }}
+                                </div>
 
                             @endif
 
-                        </div>
+                            <div class="ak-package-head">
 
+                                <div
+                                    class="ak-package-icon"
+                                    style="
+                                        color: {{ $package->icon_color }};
+                                        background: {{ $package->icon_background }};
+                                    ">
 
-                        <ul class="ak-package-list">
+                                    <i class="bi {{ $package->icon }}"></i>
 
-                            @foreach($package['features'] as $feature)
+                                </div>
 
-                                <li>
-                                    {{ $feature }}
-                                </li>
+                                <div>
 
-                            @endforeach
+                                    <h3>
+                                        {{ $package->name }}
+                                    </h3>
 
-                        </ul>
+                                    <p>
+                                        {{ $package->description }}
+                                    </p>
 
+                                </div>
 
-                        @php
-                            $waMessage = urlencode(
-                                'Halo Akunta, saya tertarik dengan ' .
-                                $package['name'] .
-                                '. Saya ingin mendapatkan informasi lebih lanjut mengenai paket ini.'
-                            );
-                        @endphp
+                            </div>
 
-                        <a
-                            href="https://wa.me/{{ $whatsappNumber }}?text={{ $waMessage }}"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="ak-package-button
-                            {{ isset($package['popular']) ? 'button-filled' : '' }}">
+                            <div class="ak-package-price">
 
-                            <i class="bi bi-whatsapp"></i>
+                                @if ($package->is_custom_price)
 
-                            {{ $package['short_name'] === 'Pro Bisnis'
-                                ? 'Hubungi Kami'
-                                : 'Pilih Paket' }}
+                                    <strong>
+                                        {{ $package->custom_price_text }}
+                                    </strong>
 
-                        </a>
+                                @elseif ($package->price !== null)
 
-                    </article>
+                                    <strong>
+                                        Rp {{ number_format(
+                                            $package->price, 0, ',', '.'
+                                        ) }}
+                                    </strong>
 
-                </div>
+                                    <span>
+                                        / <small>{{ $periodLabel }}</small>
+                                    </span>
 
-            @endforeach
+                                @else
 
-        </div>
+                                    <strong>Hubungi Kami</strong>
+
+                                @endif
+
+                            </div>
+
+                            <ul class="ak-package-list">
+
+                                @foreach ($package->features ?? [] as $feature)
+
+                                    <li>
+                                        {{ $feature }}
+                                    </li>
+
+                                @endforeach
+
+                            </ul>
+
+                            @php
+                                $waMessage = urlencode(
+                                    $package->whatsapp_message
+                                    ?: 'Halo Akunta, saya tertarik dengan ' .
+                                    $package->name . ' ' .
+                                    $periodLabel . '.'
+                                );
+                            @endphp
+
+                            <a
+                                href="https://wa.me/{{ $whatsappNumber }}?text={{ $waMessage }}"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="ak-package-button
+                                {{ $package->is_popular ? 'button-filled' : '' }}">
+
+                                <i class="bi bi-whatsapp"></i>
+
+                                {{ $package->button_text }}
+
+                            </a>
+
+                        </article>
+
+                    </div>
+
+                @empty
+
+                    <div class="col-12 text-center py-4">
+                        Belum ada paket yang tersedia.
+                    </div>
+
+                @endforelse
+
+            </div>
+
+        @endforeach
 
     </div>
 
@@ -379,44 +360,64 @@
             <table class="ak-comparison-table">
 
                 <thead>
+
                     <tr>
+
                         <th>Fitur</th>
-                        <th>UMKM</th>
-                        <th class="highlight-column">Bisnis</th>
-                        <th>Pro Bisnis</th>
+
+                        @foreach ($comparisonPlans as $plan)
+
+                            <th class="{{ $plan->slug === 'bisnis'
+                                ? 'highlight-column' : '' }}">
+
+                                {{ $plan->short_name }}
+
+                            </th>
+
+                        @endforeach
+
                     </tr>
+
                 </thead>
 
                 <tbody>
 
-                    @foreach($comparison as $row)
+                    @forelse ($comparison as $row)
 
                         <tr>
 
                             <td>
-                                {{ $row['feature'] }}
+                                {{ $row->name }}
                             </td>
 
+                            @foreach ($comparisonPlans as $plan)
 
-                            @foreach(['umkm', 'bisnis', 'pro'] as $plan)
+                                @php
+                                    $value = $row->values
+                                        ->firstWhere(
+                                            'pricing_plan_id',
+                                            $plan->id
+                                        );
+                                @endphp
 
-                                <td class="{{ $plan === 'bisnis' ? 'highlight-column' : '' }}">
+                                <td class="{{ $plan->slug === 'bisnis'
+                                    ? 'highlight-column' : '' }}">
 
-                                    @if($row[$plan] === true)
+                                    @if ($value?->value_type === 'available')
 
                                         <span class="compare-check">
                                             ✓
                                         </span>
 
-                                    @elseif($row[$plan] === false)
+                                    @elseif ($value?->value_type === 'text')
+
+                                        {{ $value->value_text }}
+
+                                    @else
 
                                         <span class="compare-empty">
                                             –
                                         </span>
-
-                                    @else
-
-                                        {{ $row[$plan] }}
 
                                     @endif
 
@@ -426,7 +427,15 @@
 
                         </tr>
 
-                    @endforeach
+                    @empty
+
+                        <tr>
+                            <td colspan="{{ $comparisonPlans->count() + 1 }}">
+                                Belum ada perbandingan fitur.
+                            </td>
+                        </tr>
+
+                    @endforelse
 
                 </tbody>
 
@@ -526,9 +535,10 @@
 document.addEventListener('DOMContentLoaded', function () {
 
     const buttons = document.querySelectorAll('.price-toggle');
-    const monthlyPrices = document.querySelectorAll('.monthly-price');
-    const yearlyPrices = document.querySelectorAll('.yearly-price');
-    const periods = document.querySelectorAll('.period');
+
+    const packageGroups = document.querySelectorAll(
+        '[data-price-period]'
+    );
 
     buttons.forEach(function (button) {
 
@@ -540,18 +550,15 @@ document.addEventListener('DOMContentLoaded', function () {
 
             button.classList.add('active');
 
-            const yearly = button.dataset.type === 'yearly';
+            const selectedPeriod = button.dataset.type;
 
-            monthlyPrices.forEach(function (price) {
-                price.classList.toggle('d-none', yearly);
-            });
+            packageGroups.forEach(function (group) {
 
-            yearlyPrices.forEach(function (price) {
-                price.classList.toggle('d-none', !yearly);
-            });
+                group.classList.toggle(
+                    'd-none',
+                    group.dataset.pricePeriod !== selectedPeriod
+                );
 
-            periods.forEach(function (period) {
-                period.textContent = yearly ? 'tahun' : 'bulan';
             });
 
         });
