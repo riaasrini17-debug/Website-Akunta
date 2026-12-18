@@ -20,13 +20,13 @@ class ManageHomeHero extends Page
         Heroicon::OutlinedPhoto;
 
     protected static string|UnitEnum|null $navigationGroup =
-        'Content Management';
+        'Home';
 
     protected static ?string $navigationLabel = 'Hero Section';
 
     protected static ?string $title = 'Hero Section Home';
 
-    protected static ?int $navigationSort = 0;
+    protected static ?int $navigationSort = 1;
 
     protected string $view = 'filament.pages.manage-home-hero';
 

@@ -55,6 +55,15 @@ class AdminPanelProvider extends PanelProvider
             ->pages([
                 Dashboard::class,
             ])
+            ->navigationGroups([
+                'Home',
+                'Tentang Kami',
+                'Produk & Fitur',
+                'Harga & Paket',
+                'Portofolio',
+                'Blog',
+                'FAQ',
+            ])
             ->discoverWidgets(
                 in: app_path('Filament/Widgets'),
                 for: 'App\Filament\Widgets'

@@ -27,9 +27,9 @@ class CompanyTimelineResource extends Resource
     protected static ?string $navigationLabel = 'Perjalanan Kami';
 
     protected static string|UnitEnum|null $navigationGroup =
-        'Content Management';
+        'Tentang Kami';
 
-    protected static ?int $navigationSort = 3;
+    protected static ?int $navigationSort = 2;
 
     protected static ?string $modelLabel = 'Perjalanan';
 

@@ -21,4 +21,9 @@ class FeatureStats extends BaseWidget
                 ->url(FeatureResource::getUrl('index')),
         ];
     }
+
+    public static function canView(): bool
+    {
+        return false;
+    }
 }
