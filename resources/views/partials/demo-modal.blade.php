@@ -1,3 +1,4 @@
+
 {{-- =====================================================
     COBA GRATIS MODAL
 ===================================================== --}}
@@ -109,7 +110,7 @@
                         <div class="ak-demo-dashboard">
 
                             <img
-                                src="{{ asset('assets/home-dasboard.png') }}"
+                                src="{{ asset('assets/tengah-dashboard.webp') }}"
                                 alt="Dashboard Akunta">
 
                             <div class="ak-demo-growth-card">

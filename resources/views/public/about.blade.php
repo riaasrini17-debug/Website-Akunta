@@ -418,11 +418,18 @@
 {{-- =====================================================
     NILAI KAMI
 ===================================================== --}}
+{{-- =====================================================
+    NILAI KAMI
+===================================================== --}}
+
 <section class="ak-about-values">
     <div class="container">
+
         <div class="ak-about-section-head text-center">
             <span class="ak-about-eyebrow">Nilai-Nilai Kami</span>
+
             <h2>Prinsip yang Membimbing Setiap Langkah Kami</h2>
+
             <p>
                 Nilai-nilai ini menjadi fondasi dalam setiap keputusan, inovasi,
                 dan layanan yang kami berikan untuk pelanggan, tim, dan masyarakat.
@@ -431,70 +438,34 @@
 
         <div class="row g-2 ak-about-values-row">
 
-            {{-- Card 1 --}}
-            <div class="col-lg-6">
-                <div class="ak-about-value-card ak-about-value-card-wide">
-                    <div class="ak-about-value-icon">
-                        <i class="bi bi-people"></i>
-                    </div>
-                    <div class="ak-about-value-content">
-                        <h3>Customer First</h3>
-                        <p>
-                            Kami selalu menempatkan kebutuhan pelanggan sebagai
-                            prioritas utama.
-                        </p>
-                    </div>
-                </div>
-            </div>
+            @foreach ($companyValues as $value)
 
-            {{-- Card 2 --}}
-            <div class="col-lg-6">
-                <div class="ak-about-value-card ak-about-value-card-wide">
-                    <div class="ak-about-value-icon">
-                        <i class="bi bi-lightbulb"></i>
-                    </div>
-                    <div class="ak-about-value-content">
-                        <h3>Innovation</h3>
-                        <p>
-                            Kami terus berinovasi menghadirkan solusi yang lebih baik.
-                        </p>
-                    </div>
-                </div>
-            </div>
+                <div class="col-lg-6">
 
-            {{-- Card 3 --}}
-            <div class="col-lg-6">
-                <div class="ak-about-value-card ak-about-value-card-wide">
-                    <div class="ak-about-value-icon">
-                        <i class="bi bi-shield-check"></i>
-                    </div>
-                    <div class="ak-about-value-content">
-                        <h3>Integrity</h3>
-                        <p>
-                            Kami menjunjung tinggi kejujuran dan tanggung jawab
-                            dalam setiap tindakan.
-                        </p>
-                    </div>
-                </div>
-            </div>
+                    <div class="ak-about-value-card ak-about-value-card-wide">
 
-            {{-- Card 4 --}}
-            <div class="col-lg-6">
-                <div class="ak-about-value-card ak-about-value-card-wide">
-                    <div class="ak-about-value-icon">
-                        <i class="bi bi-bar-chart"></i>
+                        <div class="ak-about-value-icon">
+                            <i class="bi {{ $value->icon }}"
+                               style="color: {{ $value->icon_color }};">
+                            </i>
+                        </div>
+
+                        <div class="ak-about-value-content">
+
+                            <h3>{{ $value->name }}</h3>
+
+                            <p>{{ $value->description }}</p>
+
+                        </div>
+
                     </div>
-                    <div class="ak-about-value-content">
-                        <h3>Impact</h3>
-                        <p>
-                            Kami berkomitmen memberikan dampak positif bagi bisnis,
-                            masyarakat, dan ekosistem di Indonesia.
-                        </p>
-                    </div>
+
                 </div>
-            </div>
+
+            @endforeach
 
         </div>
+
     </div>
 </section>
 
@@ -504,11 +475,12 @@
     TIMELINE / PERJALANAN KAMI
 ===================================================== --}}
 
+@if ($companyTimelines->isNotEmpty())
+
 <section class="ak-about-timeline">
 
     <div class="container">
 
-        {{-- HEADING --}}
         <div class="ak-about-timeline-copy">
 
             <span class="ak-about-eyebrow">
@@ -528,80 +500,56 @@
 
         </div>
 
+        <div class="ak-timeline ak-timeline-slider"
+             data-timeline-slider>
 
-        {{-- TIMELINE --}}
-        <div class="ak-timeline">
+            <div class="ak-timeline-viewport"
+                 tabindex="0"
+                 aria-label="Linimasa perjalanan Akunta">
 
-            <span class="ak-timeline-line"></span>
+                <div class="ak-timeline-grid">
 
-            <div class="ak-timeline-grid">
+                    @foreach ($companyTimelines as $timeline)
 
-                {{-- 2020 --}}
-                <article class="ak-timeline-item">
+                        <article class="ak-timeline-item">
 
-                    <span class="ak-timeline-dot"></span>
+                            <span class="ak-timeline-dot"></span>
 
-                    <h3>2020</h3>
+                            <h3>{{ $timeline->year }}</h3>
 
-                    <h4>Awal Mula</h4>
+                            <h4>{{ $timeline->title }}</h4>
 
-                    <p>
-                        Akunta didirikan dengan visi membantu bisnis
-                        Indonesia mengelola keuangan dengan lebih mudah.
-                    </p>
+                            <p>{{ $timeline->description }}</p>
 
-                </article>
+                        </article>
 
+                    @endforeach
 
-                {{-- 2021 --}}
-                <article class="ak-timeline-item">
+                </div>
 
-                    <span class="ak-timeline-dot"></span>
+            </div>
 
-                    <h3>2021</h3>
+            {{-- NAVIGASI SLIDER --}}
+            <div class="ak-timeline-controls" hidden>
 
-                    <h4>Meluncurkan Produk</h4>
+                <button type="button"
+                        class="ak-timeline-btn ak-timeline-prev"
+                        aria-label="Perjalanan sebelumnya">
 
-                    <p>
-                        Versi pertama Akunta resmi diluncurkan dan mulai
-                        digunakan oleh ratusan bisnis UMKM.
-                    </p>
+                    <i class="bi bi-chevron-left"></i>
 
-                </article>
+                </button>
 
+                <span class="ak-timeline-counter"
+                      aria-live="polite"></span>
 
-                {{-- 2023 --}}
-                <article class="ak-timeline-item">
+                <button type="button"
+                        class="ak-timeline-btn ak-timeline-next"
+                        aria-label="Perjalanan berikutnya">
 
-                    <span class="ak-timeline-dot"></span>
+                    <i class="bi bi-chevron-right"></i>
 
-                    <h3>2023</h3>
-
-                    <h4>Tumbuh Lebih Besar</h4>
-
-                    <p>
-                        Dipercaya oleh lebih dari 10.000 bisnis
-                        di seluruh Indonesia.
-                    </p>
-
-                </article>
-
-
-                {{-- 2024 --}}
-                <article class="ak-timeline-item">
-
-                    <span class="ak-timeline-dot"></span>
-
-                    <h3>2024</h3>
-
-                    <h4>Terus Melangkah</h4>
-
-                    <p>
-                        Terus mengembangkan inovasi baru untuk memberikan
-                        dampak lebih besar bagi ekosistem bisnis.
-                    </p>
-
-                </article>
+                </button>
 
             </div>
 
@@ -611,12 +559,109 @@
 
 </section>
 
+@endif
+
 
 
 {{-- =====================================================
     CTA GLOBAL
 ===================================================== --}}
 @include('public.partials.cta')
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    document.querySelectorAll('[data-timeline-slider]')
+        .forEach(function (slider) {
+
+        const viewport = slider.querySelector('.ak-timeline-viewport');
+        const track = slider.querySelector('.ak-timeline-grid');
+        const items = slider.querySelectorAll('.ak-timeline-item');
+
+        const controls = slider.querySelector('.ak-timeline-controls');
+        const prev = slider.querySelector('.ak-timeline-prev');
+        const next = slider.querySelector('.ak-timeline-next');
+        const counter = slider.querySelector('.ak-timeline-counter');
+
+        if (!items.length) return;
+
+        function getVisible() {
+            return parseInt(
+                getComputedStyle(slider)
+                    .getPropertyValue('--timeline-visible')
+            ) || 4;
+        }
+
+        function getStep() {
+            const gap = parseFloat(
+                getComputedStyle(track).columnGap
+            ) || 0;
+
+            return items[0].getBoundingClientRect().width + gap;
+        }
+
+        function updateSlider() {
+
+            const visible = getVisible();
+
+            const canScroll = items.length > visible;
+
+            slider.classList.toggle('is-scrollable', canScroll);
+
+            controls.hidden = !canScroll;
+
+            const maxScroll =
+                viewport.scrollWidth - viewport.clientWidth;
+
+            prev.disabled = viewport.scrollLeft <= 2;
+
+            next.disabled =
+                viewport.scrollLeft >= maxScroll - 2;
+
+            const first = Math.min(
+                items.length,
+                Math.round(viewport.scrollLeft / getStep()) + 1
+            );
+
+            const last = Math.min(
+                first + visible - 1,
+                items.length
+            );
+
+            counter.textContent =
+                first + '–' + last + ' dari ' + items.length;
+        }
+
+        function moveSlider(direction) {
+
+            viewport.scrollBy({
+                left: direction * getStep(),
+                behavior: window.matchMedia(
+                    '(prefers-reduced-motion: reduce)'
+                ).matches ? 'instant' : 'smooth'
+            });
+        }
+
+        prev.addEventListener('click', function () {
+            moveSlider(-1);
+        });
+
+        next.addEventListener('click', function () {
+            moveSlider(1);
+        });
+
+        viewport.addEventListener('scroll', updateSlider, {
+            passive: true
+        });
+
+        window.addEventListener('resize', updateSlider);
+
+        updateSlider();
+
+    });
+
+});
+</script>
 
 
 @endsection

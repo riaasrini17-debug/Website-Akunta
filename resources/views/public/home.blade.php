@@ -15,28 +15,39 @@
 <section class="ak-home-hero">
     <div class="container">
         <div class="row align-items-center g-4 g-lg-5">
+
             <div class="col-lg-5">
                 <div class="hero-copy">
-                    <span class="ak-eyebrow">SOLUSI PEMBUKUAN UNTUK BISNIS ANDA</span>
+
+                    <span class="ak-eyebrow">
+                        {{ $homeHero?->eyebrow ?? 'SOLUSI PEMBUKUAN UNTUK BISNIS ANDA' }}
+                    </span>
 
                     <h1>
-                        Kelola Keuangan<br>
-                        Bisnis dengan<br>
-                        <span>Lebih Mudah</span>
+                        {{ $homeHero?->title_line_one ?? 'Kelola Keuangan' }}<br>
+
+                        {{ $homeHero?->title_line_two ?? 'Bisnis dengan' }}<br>
+
+                        <span>
+                            {{ $homeHero?->title_highlight ?? 'Lebih Mudah' }}
+                        </span>
                     </h1>
 
                     <p>
-                        Akunta membantu Anda mengatur pembukuan bisnis secara praktis,
-                        cepat, dan akurat dalam satu platform.
+                        {{ $homeHero?->description ?? 'Akunta membantu Anda mengatur pembukuan bisnis secara praktis, cepat, dan akurat dalam satu platform.' }}
                     </p>
 
                     <div class="hero-actions">
+
                         <button
                             type="button"
                             class="btn btn-akunta"
                             data-bs-toggle="modal"
                             data-bs-target="#demoModal">
-                            Coba Gratis <span>→</span>
+
+                            {{ $homeHero?->primary_button_text ?? 'Coba Gratis' }}
+                            <span>→</span>
+
                         </button>
 
                         <a
@@ -46,9 +57,11 @@
                             class="btn btn-outline-akunta">
 
                             <i class="bi bi-whatsapp me-1"></i>
-                            Hubungi Kami
+
+                            {{ $homeHero?->secondary_button_text ?? 'Hubungi Kami' }}
 
                         </a>
+
                     </div>
 
                 </div>
@@ -56,19 +69,33 @@
 
             <div class="col-lg-7">
                 <div class="hero-visual">
+
                     <span class="hero-shape hero-shape-one"></span>
                     <span class="hero-shape hero-shape-two"></span>
 
+                    @php
+                        $heroImage = $homeHero?->image ?: 'assets/home-dasboard.webp';
+
+                        $heroImageUrl = \Illuminate\Support\Str::startsWith($heroImage, ['https://', 'http://'])
+                            ? $heroImage
+                            : asset(
+                                \Illuminate\Support\Str::startsWith($heroImage, ['assets/', 'storage/'])
+                                    ? $heroImage
+                                    : 'assets/' . $heroImage
+                            );
+                    @endphp
+
                     <img
-                        src="{{ asset('assets/home-dasboard.webp') }}"
+                        src="{{ $heroImageUrl }}"
                         alt="Dashboard Akunta pada laptop dan mobile"
                         class="hero-dashboard-img"
                         loading="eager"
                         fetchpriority="high"
                         decoding="async">
+
                 </div>
             </div>
-            
+
         </div>
     </div>
 </section>
@@ -178,48 +205,44 @@
             </p>
         </div>
 
-        @php
-            $trustedLogos = [
-                ['logo' => 'kopi-senja.webp', 'name' => 'Kopi Senja'],
-                ['logo' => 'luxe (1).webp', 'name' => 'Luxe Fashion'],
-                ['logo' => 'karya-indah.png', 'name' => 'Karya Indah'],
-                ['logo' => 'solusi-kreatif.png', 'name' => 'Solusi Kreatif'],
-                ['logo' => 'maju-bersama.png', 'name' => 'Maju Bersama'],
-                ['logo' => 'chuyu.webp', 'name' => 'Chuyu'],
-                ['logo' => 'bali.webp', 'name' => 'Bali District'],
-                ['logo' => 'oris.png', 'name' => 'Oris Cake'],
-                ['logo' => 'getup.jpg', 'name' => 'Get Up'],
-                ['logo' => 'roti.png', 'name' => 'Roti Manis'],
-            ];
-        @endphp
 
-        <div class="trusted-slider" aria-label="Logo perusahaan yang menggunakan Akunta">
-            <div class="trusted-track">
-                <div class="trusted-group">
-                    @foreach($trustedLogos as $logo)
-                        <div class="trusted-logo-card">
-                            <img
-                                src="{{ asset('assets/logo/' . $logo['logo']) }}"
-                                alt="{{ $logo['name'] }}"
-                                loading="lazy"
-                                decoding="async">
+        @if ($homeClients->isNotEmpty())
+
+            <div class="trusted-slider"
+                aria-label="Logo perusahaan yang menggunakan Akunta">
+
+                <div class="trusted-track">
+
+                    @for ($copy = 0; $copy < 2; $copy++)
+
+                        <div class="trusted-group"
+                            @if ($copy === 1) aria-hidden="true" @endif>
+
+                            @foreach ($homeClients as $client)
+
+                                <div class="trusted-logo-card">
+
+                                    <img
+                                        src="{{ str_starts_with($client->logo, 'assets/')
+                                            ? asset($client->logo)
+                                            : asset('storage/' . $client->logo) }}"
+                                        alt="{{ $copy === 0 ? $client->name : '' }}"
+                                        loading="lazy"
+                                        decoding="async">
+
+                                </div>
+
+                            @endforeach
+
                         </div>
-                    @endforeach
+
+                    @endfor
+
                 </div>
 
-                <div class="trusted-group" aria-hidden="true">
-                    @foreach($trustedLogos as $logo)
-                        <div class="trusted-logo-card">
-                            <img
-                                src="{{ asset('assets/logo/' . $logo['logo']) }}"
-                                alt=""
-                                loading="lazy"
-                                decoding="async">
-                        </div>
-                    @endforeach
-                </div>
             </div>
-        </div>
+
+        @endif
     </div>
 </section>
 
@@ -454,34 +477,7 @@
             </a>
         </div>
 
-        @php
-            $articles = [
-                [
-                    'image' => 'artikel 1.webp',
-                    'category' => 'Akuntansi',
-                    'title' => '5 Tips Mengelola Cash Flow untuk UMKM',
-                    'excerpt' => 'Pelajari tips praktis mengelola arus kas agar keuangan bisnis tetap sehat dan terkontrol.',
-                    'date' => '12 Apr 2024',
-                    'slug' => '5-tips-mengelola-keuangan-bisnis-di-era-digital',
-                ],
-                [
-                    'image' => 'artikel 2.webp',
-                    'category' => 'Keuangan',
-                    'title' => 'Pentingnya Laporan Keuangan untuk Pertumbuhan Bisnis',
-                    'excerpt' => 'Pahami pentingnya laporan keuangan dalam membantu bisnis berkembang secara lebih terarah.',
-                    'date' => '10 Apr 2024',
-                    'slug' => 'cara-meningkatkan-cash-flow-untuk-pertumbuhan-bisnis',
-                ],
-                [
-                    'image' => 'artikel 3.webp',
-                    'category' => 'Tips Bisnis',
-                    'title' => 'Cara Efektif Mengatur Pengeluaran Bisnis',
-                    'excerpt' => 'Pelajari cara mengatur pengeluaran bisnis agar lebih efisien dan kondisi keuangan tetap stabil.',
-                    'date' => '08 Apr 2024',
-                    'slug' => 'panduan-lengkap-lapor-pajak-untuk-umkm-2024',
-                ],
-            ];
-        @endphp
+        
 
         <div class="row g-4">
 
@@ -503,7 +499,7 @@
                         <div class="blog-card-image">
 
                             <img
-                                src="{{ asset('assets/blog/' . $article['image']) }}"
+                                src="{{ $article['image'] }}"
                                 alt="{{ $article['title'] }}"
                                 loading="lazy"
                                 decoding="async">
@@ -656,150 +652,29 @@
                 {{-- FAQ LIST --}}
                 <div class="home-faq-list">
 
+                    @foreach($homeFaqs as $faq)
 
-                    {{-- FAQ 1 --}}
-                    <details class="home-faq-item">
+                        <details class="home-faq-item">
 
-                        <summary>
+                            <summary>
 
-                            <span class="home-faq-question">
-                                Apa itu Akunta?
-                            </span>
+                                <span class="home-faq-question">
+                                    {{ $faq->question }}
+                                </span>
 
-                            <span class="home-faq-plus">
-                                +
-                            </span>
+                                <span class="home-faq-plus">
+                                    +
+                                </span>
 
-                        </summary>
+                            </summary>
 
+                            <div class="home-faq-answer">
+                                {{ $faq->answer }}
+                            </div>
 
-                        <div class="home-faq-answer">
+                        </details>
 
-                            Akunta adalah solusi digital yang membantu
-                            bisnis mengelola kebutuhan administrasi dan
-                            keuangan secara lebih terstruktur, praktis,
-                            dan efisien.
-
-                        </div>
-
-                    </details>
-
-
-
-                    {{-- FAQ 2 --}}
-                    <details class="home-faq-item">
-
-                        <summary>
-
-                            <span class="home-faq-question">
-                                Bagaimana cara membuat akun di Akunta?
-                            </span>
-
-                            <span class="home-faq-plus">
-                                +
-                            </span>
-
-                        </summary>
-
-
-                        <div class="home-faq-answer">
-
-                            Anda dapat membuat akun melalui fitur
-                            pendaftaran yang tersedia. Lengkapi informasi
-                            yang dibutuhkan kemudian ikuti proses
-                            pendaftaran sampai selesai.
-
-                        </div>
-
-                    </details>
-
-
-
-                    {{-- FAQ 3 --}}
-                    <details class="home-faq-item">
-
-                        <summary>
-
-                            <span class="home-faq-question">
-                                Apakah Akunta bisa digunakan secara gratis?
-                            </span>
-
-                            <span class="home-faq-plus">
-                                +
-                            </span>
-
-                        </summary>
-
-
-                        <div class="home-faq-answer">
-
-                            Akunta menyediakan pilihan layanan yang dapat
-                            disesuaikan dengan kebutuhan bisnis. Informasi
-                            paket dan masa percobaan dapat dilihat pada
-                            halaman Harga.
-
-                        </div>
-
-                    </details>
-
-
-
-                    {{-- FAQ 4 --}}
-                    <details class="home-faq-item">
-
-                        <summary>
-
-                            <span class="home-faq-question">
-                                Fitur apa saja yang tersedia di Akunta?
-                            </span>
-
-                            <span class="home-faq-plus">
-                                +
-                            </span>
-
-                        </summary>
-
-
-                        <div class="home-faq-answer">
-
-                            Akunta menyediakan berbagai fitur seperti
-                            pencatatan keuangan, invoicing, laporan bisnis,
-                            pengelolaan transaksi, serta fitur pendukung
-                            operasional lainnya.
-
-                        </div>
-
-                    </details>
-
-
-
-                    {{-- FAQ 5 --}}
-                    <details class="home-faq-item">
-
-                        <summary>
-
-                            <span class="home-faq-question">
-                                Bagaimana cara membuat invoice di Akunta?
-                            </span>
-
-                            <span class="home-faq-plus">
-                                +
-                            </span>
-
-                        </summary>
-
-
-                        <div class="home-faq-answer">
-
-                            Invoice dapat dibuat melalui fitur invoicing
-                            dengan memasukkan informasi pelanggan,
-                            transaksi, nominal pembayaran, dan detail
-                            lainnya yang diperlukan.
-
-                        </div>
-
-                    </details>
-
+                    @endforeach
 
                 </div>
 

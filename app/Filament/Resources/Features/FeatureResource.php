@@ -26,9 +26,9 @@ class FeatureResource extends Resource
 
     protected static ?string $pluralModelLabel = 'Fitur Utama Akunta';
 
-    protected static string|\UnitEnum|null $navigationGroup = 'Content Management';
+    protected static string|\UnitEnum|null $navigationGroup = 'Home';
 
-    protected static ?int $navigationSort = 1;
+    protected static ?int $navigationSort = 2;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 

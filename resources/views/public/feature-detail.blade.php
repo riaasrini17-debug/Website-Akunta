@@ -137,7 +137,7 @@
                         <div class="ak-fd-dashboard">
 
                             <img
-                                src="{{ asset('assets/fitur-baru/' . $feature['image']) }}"
+                                src="{{ asset(str_starts_with($feature['image'] ?? '', 'assets/') || str_starts_with($feature['image'] ?? '', 'storage/') ? $feature['image'] : 'storage/' . $feature['image']) }}"
                                 alt="{{ $feature['name'] }} Akunta"
                                 loading="eager"
                                 fetchpriority="high"
@@ -323,7 +323,7 @@
                         <div class="ak-fd-practical-screen">
 
                             <img
-                                src="{{ asset('assets/fitur-baru/' . $feature['image']) }}"
+                                src="{{ asset(str_starts_with($feature['image'] ?? '', 'assets/') || str_starts_with($feature['image'] ?? '', 'storage/') ? $feature['image'] : 'storage/' . $feature['image']) }}"
                                 alt="{{ $feature['name'] }} Akunta"
                                 loading="lazy"
                                 decoding="async">

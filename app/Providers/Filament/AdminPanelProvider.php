@@ -30,6 +30,8 @@ class AdminPanelProvider extends PanelProvider
             ->path('backoffice')
             ->login()
             ->brandName('Akunta')
+            ->databaseNotifications()
+            ->databaseNotificationsPolling('10s')
             ->colors([
                 'primary' => Color::hex('#FF4B12'),
                 'gray' => Color::Slate, 
@@ -54,6 +56,15 @@ class AdminPanelProvider extends PanelProvider
             )
             ->pages([
                 Dashboard::class,
+            ])
+            ->navigationGroups([
+                'Home',
+                'Tentang Kami',
+                'Produk & Fitur',
+                'Harga & Paket',
+                'Portofolio',
+                'Blog',
+                'FAQ',
             ])
             ->discoverWidgets(
                 in: app_path('Filament/Widgets'),
