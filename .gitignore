@@ -33,3 +33,11 @@ Thumbs.db
 # Logs
 npm-debug.log
 yarn-error.log
+
+# Temporary uploads and runtime files
+/storage/app/private/livewire-tmp/
+/storage/framework/lsp-*.php
+
+# User uploaded files
+/storage/app/public/*
+!/storage/app/public/.gitignore
