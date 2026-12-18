@@ -12,16 +12,6 @@
 @php
     $whatsappNumber = '6281234567890';
 
-    
-
-    
-
-    $priceFaqs = [
-        'Apakah ada biaya tambahan selain biaya langganan?',
-        'Apakah bisa upgrade atau downgrade paket?',
-        'Metode pembayaran apa saja yang tersedia?',
-        'Apakah semua paket sudah termasuk dukungan teknis?',
-    ];
 @endphp
 
 

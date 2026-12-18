@@ -18,6 +18,9 @@ use App\Models\PricingComparison;
 use App\Models\Testimonial;
 use App\Models\BlogCategory;
 use App\Models\BlogPost;
+use App\Models\Faq;
+use App\Models\FaqCategory;
+
 
 class SiteController extends Controller
 {
@@ -47,11 +50,16 @@ class SiteController extends Controller
             ->map(fn ($post) => $this->formatBlog($post))
             ->all();
 
+        $homeFaqs = $this->activeFaqs()
+            ->where('show_on_home', true)
+            ->get();
+
         return view('public.home', compact(
             'homeFeatures',
             'homeHero',
             'homeClients',
-            'articles'
+            'articles',
+            'homeFaqs'
         ));
     }
 
@@ -217,10 +225,15 @@ public function features()
             ->orderBy('id')
             ->get();
 
+        $priceFaqs = $this->activeFaqs()
+            ->where('show_on_pricing', true)
+            ->pluck('question');
+
         return view('public.pricing', compact(
             'packages',
             'comparisonPlans',
-            'comparison'
+            'comparison',
+            'priceFaqs'
         ));
     }
 
@@ -349,9 +362,44 @@ public function features()
     }
 
 
+    /* =====================================================
+   FAQ
+===================================================== */
+
     public function faq()
     {
-        return view('public.faq');
+        $faqCategories = FaqCategory::query()
+            ->where('is_active', true)
+            ->orderBy('sort_order')
+            ->orderBy('id')
+            ->get();
+
+        $faqs = $this->activeFaqs()
+            ->where('show_on_faq', true)
+            ->get()
+            ->map(fn ($faq) => [
+                'category' => $faq->category->slug,
+                'question' => $faq->question,
+                'answer' => $faq->answer,
+            ])
+            ->all();
+
+        return view('public.faq', compact(
+            'faqCategories',
+            'faqs'
+        ));
+    }
+
+    private function activeFaqs()
+    {
+        return Faq::query()
+            ->with('category')
+            ->where('is_active', true)
+            ->whereHas('category', function ($query) {
+                $query->where('is_active', true);
+            })
+            ->orderBy('sort_order')
+            ->orderBy('id');
     }
 
 

@@ -652,150 +652,29 @@
                 {{-- FAQ LIST --}}
                 <div class="home-faq-list">
 
+                    @foreach($homeFaqs as $faq)
 
-                    {{-- FAQ 1 --}}
-                    <details class="home-faq-item">
+                        <details class="home-faq-item">
 
-                        <summary>
+                            <summary>
 
-                            <span class="home-faq-question">
-                                Apa itu Akunta?
-                            </span>
+                                <span class="home-faq-question">
+                                    {{ $faq->question }}
+                                </span>
 
-                            <span class="home-faq-plus">
-                                +
-                            </span>
+                                <span class="home-faq-plus">
+                                    +
+                                </span>
 
-                        </summary>
+                            </summary>
 
+                            <div class="home-faq-answer">
+                                {{ $faq->answer }}
+                            </div>
 
-                        <div class="home-faq-answer">
+                        </details>
 
-                            Akunta adalah solusi digital yang membantu
-                            bisnis mengelola kebutuhan administrasi dan
-                            keuangan secara lebih terstruktur, praktis,
-                            dan efisien.
-
-                        </div>
-
-                    </details>
-
-
-
-                    {{-- FAQ 2 --}}
-                    <details class="home-faq-item">
-
-                        <summary>
-
-                            <span class="home-faq-question">
-                                Bagaimana cara membuat akun di Akunta?
-                            </span>
-
-                            <span class="home-faq-plus">
-                                +
-                            </span>
-
-                        </summary>
-
-
-                        <div class="home-faq-answer">
-
-                            Anda dapat membuat akun melalui fitur
-                            pendaftaran yang tersedia. Lengkapi informasi
-                            yang dibutuhkan kemudian ikuti proses
-                            pendaftaran sampai selesai.
-
-                        </div>
-
-                    </details>
-
-
-
-                    {{-- FAQ 3 --}}
-                    <details class="home-faq-item">
-
-                        <summary>
-
-                            <span class="home-faq-question">
-                                Apakah Akunta bisa digunakan secara gratis?
-                            </span>
-
-                            <span class="home-faq-plus">
-                                +
-                            </span>
-
-                        </summary>
-
-
-                        <div class="home-faq-answer">
-
-                            Akunta menyediakan pilihan layanan yang dapat
-                            disesuaikan dengan kebutuhan bisnis. Informasi
-                            paket dan masa percobaan dapat dilihat pada
-                            halaman Harga.
-
-                        </div>
-
-                    </details>
-
-
-
-                    {{-- FAQ 4 --}}
-                    <details class="home-faq-item">
-
-                        <summary>
-
-                            <span class="home-faq-question">
-                                Fitur apa saja yang tersedia di Akunta?
-                            </span>
-
-                            <span class="home-faq-plus">
-                                +
-                            </span>
-
-                        </summary>
-
-
-                        <div class="home-faq-answer">
-
-                            Akunta menyediakan berbagai fitur seperti
-                            pencatatan keuangan, invoicing, laporan bisnis,
-                            pengelolaan transaksi, serta fitur pendukung
-                            operasional lainnya.
-
-                        </div>
-
-                    </details>
-
-
-
-                    {{-- FAQ 5 --}}
-                    <details class="home-faq-item">
-
-                        <summary>
-
-                            <span class="home-faq-question">
-                                Bagaimana cara membuat invoice di Akunta?
-                            </span>
-
-                            <span class="home-faq-plus">
-                                +
-                            </span>
-
-                        </summary>
-
-
-                        <div class="home-faq-answer">
-
-                            Invoice dapat dibuat melalui fitur invoicing
-                            dengan memasukkan informasi pelanggan,
-                            transaksi, nominal pembayaran, dan detail
-                            lainnya yang diperlukan.
-
-                        </div>
-
-                    </details>
-
+                    @endforeach
 
                 </div>
 
