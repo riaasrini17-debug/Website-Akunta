@@ -30,6 +30,8 @@ class AdminPanelProvider extends PanelProvider
             ->path('backoffice')
             ->login()
             ->brandName('Akunta')
+            ->databaseNotifications()
+            ->databaseNotificationsPolling('10s')
             ->colors([
                 'primary' => Color::hex('#FF4B12'),
                 'gray' => Color::Slate, 

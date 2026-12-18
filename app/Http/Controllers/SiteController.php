@@ -20,7 +20,12 @@ use App\Models\BlogCategory;
 use App\Models\BlogPost;
 use App\Models\Faq;
 use App\Models\FaqCategory;
-
+use App\Models\ContactMessage;
+use Filament\Notifications\Notification;
+use Filament\Actions\Action;
+use App\Filament\Resources\ContactMessages\ContactMessageResource;
+use App\Models\User;
+use App\Models\DemoRequest;
 
 class SiteController extends Controller
 {
@@ -423,19 +428,34 @@ public function features()
             'message' => 'required|string|max:1500',
         ]);
 
-        $messages = session('contact_messages', []);
+        $data['status'] = 'baru';
 
-        $data['created_at'] = now()->format('d M Y H:i');
+        $contactMessage = ContactMessage::create($data);
 
-        $messages[] = $data;
+        $admin = User::where('email', 'admin@akunta.id')->first();
 
-        session([
-            'contact_messages' => $messages
-        ]);
+        if ($admin) {
+            Notification::make()
+                ->title('Pesan Baru Masuk!')
+                ->body('Ada pesan baru dari pengunjung website Akunta.')
+                ->icon('heroicon-o-envelope')
+                ->iconColor('warning')
+                ->actions([
+                    Action::make('lihat')
+                        ->label('Lihat Pesan')
+                        ->url(ContactMessageResource::getUrl(
+                            'view',
+                            ['record' => $contactMessage],
+                            panel: 'admin'
+                        ))
+                        ->markAsRead(),
+                ])
+                ->sendToDatabase($admin);
+        }
 
         return back()->with(
             'success',
-            'Pesan berhasil dikirim.'
+            'Pesan berhasil dikirim. Tim kami akan segera menghubungi Anda.'
         );
     }
 
@@ -454,26 +474,45 @@ public function features()
             'phone' => 'required|string|max:30',
         ]);
 
-
-        $demos = session('demo_requests', []);
-
-
         $data['status'] = 'Menunggu';
 
-        $data['created_at'] = now()->format('d M Y H:i');
+        $demo = DemoRequest::create($data);
 
+        // Mengambil akun admin Akunta
+        $admin = \App\Models\User::where(
+            'email',
+            'admin@akunta.id'
+        )->first();
 
-        $demos[] = $data;
-
-
-        session([
-            'demo_requests' => $demos
-        ]);
-
+        // Mengirim notifikasi pengajuan demo baru
+        if ($admin) {
+            \Filament\Notifications\Notification::make()
+                ->title('Pengajuan Demo Baru')
+                ->body(
+                    $demo->name .
+                    ' mengajukan Coba Gratis Akunta untuk paket ' .
+                    $demo->package . '.'
+                )
+                ->icon('heroicon-o-clipboard-document-list')
+                ->iconColor('warning')
+                ->actions([
+                    \Filament\Actions\Action::make('view')
+                        ->label('Lihat Pengajuan')
+                        ->url(
+                            \App\Filament\Resources\DemoRequests\DemoRequestResource::getUrl(
+                                'view',
+                                ['record' => $demo],
+                                panel: 'admin'
+                            )
+                        )
+                        ->markAsRead(),
+                ])
+                ->sendToDatabase($admin);
+        }
 
         return back()->with(
             'success',
-            'Pengajuan demo berhasil dikirim. Data hanya tersimpan di session, bukan database.'
+            'Pengajuan demo berhasil dikirim. Tim kami akan segera menghubungi Anda.'
         );
     }
 }

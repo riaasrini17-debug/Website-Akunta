@@ -1,0 +1,39 @@
+<?php
+
+namespace App\Filament\Resources\ContactMessages\Pages;
+
+use App\Filament\Resources\ContactMessages\ContactMessageResource;
+use Filament\Actions\ViewAction;
+use Filament\Resources\Pages\EditRecord;
+
+class EditContactMessage extends EditRecord
+{
+    protected static string $resource = ContactMessageResource::class;
+
+    protected static ?string $title = 'Ubah Status Pesan';
+
+    protected function getHeaderActions(): array
+    {
+        return [
+            ViewAction::make()
+                ->label('Lihat Pesan'),
+        ];
+    }
+
+    protected function mutateFormDataBeforeSave(array $data): array
+    {
+        return [
+            'status' => $data['status'],
+        ];
+    }
+
+    protected function getSavedNotificationTitle(): ?string
+    {
+        return 'Status pesan berhasil diperbarui';
+    }
+
+    protected function getRedirectUrl(): string
+    {
+        return $this->getResource()::getUrl('index');
+    }
+}
