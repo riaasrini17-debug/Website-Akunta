@@ -477,34 +477,7 @@
             </a>
         </div>
 
-        @php
-            $articles = [
-                [
-                    'image' => 'artikel 1.webp',
-                    'category' => 'Akuntansi',
-                    'title' => '5 Tips Mengelola Cash Flow untuk UMKM',
-                    'excerpt' => 'Pelajari tips praktis mengelola arus kas agar keuangan bisnis tetap sehat dan terkontrol.',
-                    'date' => '12 Apr 2024',
-                    'slug' => '5-tips-mengelola-keuangan-bisnis-di-era-digital',
-                ],
-                [
-                    'image' => 'artikel 2.webp',
-                    'category' => 'Keuangan',
-                    'title' => 'Pentingnya Laporan Keuangan untuk Pertumbuhan Bisnis',
-                    'excerpt' => 'Pahami pentingnya laporan keuangan dalam membantu bisnis berkembang secara lebih terarah.',
-                    'date' => '10 Apr 2024',
-                    'slug' => 'cara-meningkatkan-cash-flow-untuk-pertumbuhan-bisnis',
-                ],
-                [
-                    'image' => 'artikel 3.webp',
-                    'category' => 'Tips Bisnis',
-                    'title' => 'Cara Efektif Mengatur Pengeluaran Bisnis',
-                    'excerpt' => 'Pelajari cara mengatur pengeluaran bisnis agar lebih efisien dan kondisi keuangan tetap stabil.',
-                    'date' => '08 Apr 2024',
-                    'slug' => 'panduan-lengkap-lapor-pajak-untuk-umkm-2024',
-                ],
-            ];
-        @endphp
+        
 
         <div class="row g-4">
 
@@ -526,7 +499,7 @@
                         <div class="blog-card-image">
 
                             <img
-                                src="{{ asset('assets/blog/' . $article['image']) }}"
+                                src="{{ $article['image'] }}"
                                 alt="{{ $article['title'] }}"
                                 loading="lazy"
                                 decoding="async">

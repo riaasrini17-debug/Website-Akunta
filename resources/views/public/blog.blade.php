@@ -9,141 +9,7 @@
 
 @section('content')
 
-@php
 
-    $featuredPosts = [
-
-        [
-            'title' => '5 Tips Mengelola Keuangan Bisnis di Era Digital',
-            'slug' => '5-tips-mengelola-keuangan-bisnis-di-era-digital',
-            'category' => 'Akuntansi',
-            'image' => 'artikel 1.webp',
-            'date' => '12 Apr 2024',
-            'excerpt' => 'Pelajari insight praktis untuk membantu bisnis berkembang lebih terstruktur dan efisien di era digital.',
-        ],
-
-        [
-            'title' => 'Cara Meningkatkan Cash Flow untuk Pertumbuhan Bisnis',
-            'slug' => 'cara-meningkatkan-cash-flow-untuk-pertumbuhan-bisnis',
-            'category' => 'Keuangan',
-            'image' => 'artikel 2.webp',
-            'date' => '12 Apr 2024',
-            'excerpt' => 'Pelajari strategi efektif dalam mengelola arus kas agar bisnis tetap sehat dan siap berkembang.',
-        ],
-
-        [
-            'title' => 'Panduan Lengkap Lapor Pajak untuk UMKM di 2024',
-            'slug' => 'panduan-lengkap-lapor-pajak-untuk-umkm-2024',
-            'category' => 'Pajak',
-            'image' => 'artikel 3.webp',
-            'date' => '10 Apr 2024',
-            'excerpt' => 'Pelajari langkah-langkah praktis dalam melaporkan pajak usaha dengan benar dan lebih mudah.',
-        ],
-
-    ];
-
-    $featured = $featuredPosts[0];
-
-
-    $blogs = [
-
-        [
-            'title' => 'Cara Meningkatkan Cash Flow untuk Pertumbuhan Bisnis',
-            'slug' => 'cara-meningkatkan-cash-flow-untuk-pertumbuhan-bisnis',
-            'category' => 'Keuangan',
-            'image' => 'artikel 2.webp',
-            'date' => '12 Apr 2024',
-            'excerpt' => 'Pelajari strategi efektif dalam mengelola arus kas agar bisnis tetap sehat dan siap berkembang.',
-        ],
-
-        [
-            'title' => 'Panduan Lengkap Lapor Pajak untuk UMKM di 2024',
-            'slug' => 'panduan-lengkap-lapor-pajak-untuk-umkm-2024',
-            'category' => 'Pajak',
-            'image' => 'artikel 3.webp',
-            'date' => '10 Apr 2024',
-            'excerpt' => 'Pelajari langkah-langkah praktis dalam melaporkan pajak usaha dengan benar dan lebih mudah.',
-        ],
-
-        [
-            'title' => '7 Strategi Mengembangkan Bisnis di Tengah Persaingan',
-            'slug' => 'strategi-mengembangkan-bisnis-di-tengah-persaingan',
-            'category' => 'Tips Bisnis',
-            'image' => 'artikel 4.webp',
-            'date' => '08 Apr 2024',
-            'excerpt' => 'Temukan strategi efektif untuk mempertahankan dan mengembangkan bisnis di tengah persaingan.',
-        ],
-
-        [
-            'title' => 'Mengenal Fitur Akunta yang Memudahkan Bisnis Anda',
-            'slug' => 'mengenal-fitur-akunta-yang-memudahkan-bisnis',
-            'category' => 'Produk',
-            'image' => 'artikel 5.webp',
-            'date' => '06 Apr 2024',
-            'excerpt' => 'Kenali berbagai fitur Akunta yang dirancang untuk membuat pengelolaan bisnis menjadi lebih praktis.',
-        ],
-
-        [
-            'title' => 'Cara Membuat Rencana Bisnis yang Efektif',
-            'slug' => 'cara-membuat-rencana-bisnis-yang-efektif',
-            'category' => 'Panduan',
-            'image' => 'artikel 6.webp',
-            'date' => '04 Apr 2024',
-            'excerpt' => 'Panduan menyusun rencana bisnis yang realistis dan terukur untuk mendukung pertumbuhan usaha.',
-        ],
-
-        [
-            'title' => 'Kesalahan Umum dalam Pembukuan dan Cara Menghindarinya',
-            'slug' => 'kesalahan-umum-dalam-pembukuan',
-            'category' => 'Akuntansi',
-            'image' => 'artikel 1.webp',
-            'date' => '02 Apr 2024',
-            'excerpt' => 'Kenali kesalahan umum dalam pembukuan dan langkah sederhana untuk menghindarinya.',
-        ],
-
-    ];
-
-
-    $categories = [
-
-        [
-            'name' => 'Semua',
-            'icon' => 'bi-grid-fill',
-        ],
-
-        [
-            'name' => 'Akuntansi',
-            'icon' => 'bi-calculator-fill',
-        ],
-
-        [
-            'name' => 'Keuangan',
-            'icon' => 'bi-wallet2',
-        ],
-
-        [
-            'name' => 'Pajak',
-            'icon' => 'bi-receipt-cutoff',
-        ],
-
-        [
-            'name' => 'Tips Bisnis',
-            'icon' => 'bi-star-fill',
-        ],
-
-        [
-            'name' => 'Produk',
-            'icon' => 'bi-box-seam-fill',
-        ],
-
-        [
-            'name' => 'Panduan',
-            'icon' => 'bi-book-fill',
-        ],
-
-    ];
-
-@endphp
 
 
 {{-- =====================================================
@@ -221,6 +87,7 @@
     FEATURED ARTICLE
 ===================================================== --}}
 
+@if($featured)
 <section class="ak-featured-blog">
 
     <div class="container">
@@ -239,10 +106,10 @@
 
                         <img
                             id="featuredImage"
-                            src="{{ asset('assets/blog/' . $featured['image']) }}"
+                            src="{{ $featured['image'] }}"
                             alt="{{ $featured['title'] }}">
 
-                        <span class="ak-featured-image-label">
+                        <span id="featuredEditorLabel" class="ak-featured-image-label" @if(!$featured['is_editor_choice']) style="display: none;" @endif>
                             Pilihan Editor
                         </span>
 
@@ -286,7 +153,7 @@
                             </span>
 
                             <span>
-                                ◷ 5 menit baca
+                                ◷ <span id="featuredReadTime">{{ $featured['read'] }}</span>
                             </span>
 
                         </div>
@@ -333,6 +200,7 @@
     </div>
 
 </section>
+@endif
 
 
 
@@ -419,7 +287,7 @@
                         <div class="ak-article-image">
 
                             <img
-                                src="{{ asset('assets/blog/' . $blog['image']) }}"
+                                src="{{ $blog['image'] }}"
                                 alt="{{ $blog['title'] }}"
                                 loading="lazy">
 
@@ -632,16 +500,15 @@
 
             setTimeout(function () {
 
-                image.src =
-                    "{{ asset('assets/blog') }}/" + post.image;
+                image.src = post.image;
 
                 image.alt = post.title;
 
-                title.textContent = post.title;
+                title.textContent = post.title; document.getElementById("featuredEditorLabel").style.display = post.is_editor_choice ? "" : "none";
                 excerpt.textContent = post.excerpt;
                 category.textContent = post.category;
 
-                date.textContent = post.date;
+                date.textContent = post.date; if (document.getElementById("featuredReadTime")) { document.getElementById("featuredReadTime").textContent = post.read; }
 
 
                 const articleUrl =

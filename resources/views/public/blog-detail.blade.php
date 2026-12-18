@@ -69,7 +69,7 @@
 
                             <span>
                                 <i>◷</i>
-                                5 menit baca
+                                {{ $article['read'] }}
                             </span>
 
                         </div>
@@ -78,7 +78,7 @@
                         <div class="ak-detail-author">
 
                             <div class="ak-detail-author-avatar">
-                                AT
+                                {{ mb_strtoupper(mb_substr($article['author_name'] ?? 'Akunta Team', 0, 2)) }}
                             </div>
 
                             <div class="ak-detail-author-copy">
@@ -88,11 +88,11 @@
                                 </small>
 
                                 <strong>
-                                    Akunta Team
+                                    {{ $article['author_name'] }}
                                 </strong>
 
                                 <span>
-                                    Tim konten dan edukasi Akunta
+                                    {{ $article['author_description'] }}
                                 </span>
 
                             </div>
@@ -120,7 +120,7 @@
                         <div class="ak-detail-hero-image">
 
                             <img
-                                src="{{ asset('assets/blog/' . $article['image']) }}"
+                                src="{{ $article['image'] }}"
                                 alt="{{ $article['title'] }}"
                                 loading="lazy"
                                 decoding="async">
@@ -190,18 +190,19 @@
 
 
                         {{-- QUOTE --}}
-                        <div class="ak-detail-quote">
+                        @if(!empty($article['quote']))
 
-                            <div class="ak-detail-quote-icon">
-                                “
+                            <div class="ak-detail-quote">
+
+                                <div class="ak-detail-quote-icon">
+                                    &ldquo;
+                                </div>
+
+                                <p>{{ $article['quote'] }}</p>
+
                             </div>
 
-                            <p>
-                                Dengan pengelolaan keuangan yang baik, bisnis Anda akan lebih
-                                siap menghadapi tantangan dan meraih peluang di masa depan.
-                            </p>
-
-                        </div>
+                        @endif
 
 
 
@@ -209,19 +210,19 @@
                         <div class="ak-detail-footer">
 
 
-                            <div class="ak-detail-tags">
+                            @if(!empty($article['tags']))
 
-                                <strong>
-                                    Tag:
-                                </strong>
+                                <div class="ak-detail-tags">
 
-                                <span>Keuangan Bisnis</span>
-                                <span>Akuntansi</span>
-                                <span>Tips Bisnis</span>
-                                <span>Digital</span>
-                                <span>UMKM</span>
+                                    <strong>Tag:</strong>
 
-                            </div>
+                                    @foreach($article['tags'] as $tag)
+                                        <span>{{ $tag }}</span>
+                                    @endforeach
+
+                                </div>
+
+                            @endif
 
 
 
@@ -380,36 +381,7 @@
             <div class="row g-4">
 
 
-                @foreach([
-
-                    [
-                        'title' => 'Cara Meningkatkan Cash Flow untuk Pertumbuhan Bisnis',
-                        'slug' => 'cara-meningkatkan-cash-flow-untuk-pertumbuhan-bisnis',
-                        'image' => 'artikel 2.webp',
-                        'category' => 'Keuangan',
-                        'date' => '5 Apr 2024',
-                        'read' => '6 menit baca'
-                    ],
-
-                    [
-                        'title' => '7 Strategi Mengembangkan Bisnis di Tengah Persaingan',
-                        'slug' => 'strategi-mengembangkan-bisnis-di-tengah-persaingan',
-                        'image' => 'artikel 4.webp',
-                        'category' => 'Tips Bisnis',
-                        'date' => '18 Mar 2024',
-                        'read' => '5 menit baca'
-                    ],
-
-                    [
-                        'title' => 'Panduan Lengkap Lapor Pajak untuk UMKM di 2024',
-                        'slug' => 'panduan-lengkap-lapor-pajak-untuk-umkm-2024',
-                        'image' => 'artikel 3.webp',
-                        'category' => 'Pajak',
-                        'date' => '12 Mar 2024',
-                        'read' => '7 menit baca'
-                    ]
-
-                ] as $item)
+                @foreach($relatedArticles as $item)
 
 
                     <div class="col-lg-4 col-md-6">
@@ -427,7 +399,7 @@
                             <div class="ak-detail-related-image">
 
                                 <img
-                                    src="{{ asset('assets/blog/'.$item['image']) }}"
+                                    src="{{ $item['image'] }}"
                                     alt="{{ $item['title'] }}"
                                     loading="lazy"
                                     decoding="async">
